@@ -257,6 +257,9 @@ func (c *Client) DoWithAutoRefresh(ctx context.Context, maxRetries uint, fn func
 
 		// Check for 401 Unauthorized - try to refresh token once
 		if resp.StatusCode == http.StatusUnauthorized && !refreshed && c.refreshFunc != nil {
+			// Captured before waiting on the lock. A caller that arrives after another
+			// goroutine has already refreshed must not refresh again.
+			staleToken := c.GetToken()
 			// Acquire mutex to prevent concurrent refresh attempts
 			select {
 			case c.refreshMutex <- struct{}{}:
@@ -266,17 +269,19 @@ func (c *Client) DoWithAutoRefresh(ctx context.Context, maxRetries uint, fn func
 				// Close the response body before refreshing
 				_ = resp.Body.Close()
 
-				// Refresh token
-				newToken, refreshErr := c.refreshFunc(ctx)
-				if refreshErr != nil {
-					// If refresh fails, mark as unrecoverable (don't retry)
-					// This typically means refresh token is invalid/expired
-					// The error message from refreshFunc already includes re-authentication instructions
-					return retry.Unrecoverable(fmt.Errorf("token refresh failed: %w", refreshErr))
-				}
+				if c.GetToken() == staleToken {
+					// Refresh token
+					newToken, refreshErr := c.refreshFunc(ctx)
+					if refreshErr != nil {
+						// If refresh fails, mark as unrecoverable (don't retry)
+						// This typically means refresh token is invalid/expired
+						// The error message from refreshFunc already includes re-authentication instructions
+						return retry.Unrecoverable(fmt.Errorf("token refresh failed: %w", refreshErr))
+					}
 
-				// Update token in client
-				c.SetToken(newToken)
+					// Update token in client
+					c.SetToken(newToken)
+				}
 				refreshed = true
 
 				// Retry the original request with new token
