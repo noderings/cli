@@ -43,18 +43,18 @@ func TestDeriveToolDownloadURL(t *testing.T) {
 		{
 			name:    "liqoctl",
 			tool:    "liqoctl",
-			version: "v0.0.0-50a39cf9",
+			version: "v0.0.0-6870864e",
 			goos:    "linux",
 			goarch:  "amd64",
-			want:    "oci://harbor.noderings.com/nrings/liqoctl-linux-amd64:v0.0.0-50a39cf9",
+			want:    "oci://harbor.noderings.com/nrings/liqoctl-linux-amd64:v0.0.0-6870864e",
 		},
 		{
 			name:    "arch normalization",
 			tool:    "liqoctl",
-			version: "v0.0.0-50a39cf9",
+			version: "v0.0.0-6870864e",
 			goos:    "linux",
 			goarch:  "aarch64",
-			want:    "oci://harbor.noderings.com/nrings/liqoctl-linux-arm64:v0.0.0-50a39cf9",
+			want:    "oci://harbor.noderings.com/nrings/liqoctl-linux-arm64:v0.0.0-6870864e",
 		},
 		{
 			name:     "override wins",
@@ -321,9 +321,9 @@ func TestVersionSatisfiesTable(t *testing.T) {
 		{"v1.0.0", "", "v1.0.0", true},
 		{"v0.9.0", "v1.1.1", "v1.0.0", false},
 		{"", "v1.0.0", "", false},
-		{"Client version: v0.0.0-50a39cf9", "v0.0.0-50a39cf9", "", true},
-		{"Client version: v1.1.1", "v0.0.0-50a39cf9", "", false},
-		{"v1.1.1", "v0.0.0-50a39cf9", "", false},
+		{"Client version: v0.0.0-6870864e", "v0.0.0-6870864e", "", true},
+		{"Client version: v1.1.1", "v0.0.0-6870864e", "", false},
+		{"v1.1.1", "v0.0.0-6870864e", "", false},
 	}
 	for _, tc := range cases {
 		if got := VersionSatisfies(tc.current, tc.required, tc.min); got != tc.want {

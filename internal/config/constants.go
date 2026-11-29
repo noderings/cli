@@ -55,9 +55,9 @@ const (
 	DefaultHarborPublicProject = "nrings"
 
 	// DefaultLiqoVersion is the default Liqo / liqoctl version pin.
-	DefaultLiqoVersion = "v0.0.0-50a39cf9"
+	DefaultLiqoVersion = "v0.0.0-6870864e"
 	// DefaultLiqoChartVersion is the Helm chart version (no leading v).
-	DefaultLiqoChartVersion = "0.0.0-50a39cf9"
+	DefaultLiqoChartVersion = "0.0.0-6870864e"
 	// DefaultLiqoChartOCI is the OCI chart reference (without version tag).
 	DefaultLiqoChartOCI = "oci://" + DefaultHarborRegistry + "/" + DefaultHarborPublicProject + "/liqo"
 	// DefaultLiqoctlOCIRepo is the OCI project/repo prefix for liqoctl artifacts.

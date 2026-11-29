@@ -248,7 +248,9 @@ func (c *Client) DoWithAutoRefresh(ctx context.Context, maxRetries uint, fn func
 
 	// Execute with retry logic
 	err = c.WithRetry(ctx, maxRetries, func() error {
-		// Make the API call
+		// Snapshot the token this attempt will send. Reading it after a 401
+		// returns can already observe another goroutine's refresh.
+		sentToken := c.GetToken()
 		var callErr error
 		resp, callErr = fn()
 		if callErr != nil {
@@ -266,17 +268,19 @@ func (c *Client) DoWithAutoRefresh(ctx context.Context, maxRetries uint, fn func
 				// Close the response body before refreshing
 				_ = resp.Body.Close()
 
-				// Refresh token
-				newToken, refreshErr := c.refreshFunc(ctx)
-				if refreshErr != nil {
-					// If refresh fails, mark as unrecoverable (don't retry)
-					// This typically means refresh token is invalid/expired
-					// The error message from refreshFunc already includes re-authentication instructions
-					return retry.Unrecoverable(fmt.Errorf("token refresh failed: %w", refreshErr))
-				}
+				if c.GetToken() == sentToken {
+					// Refresh token
+					newToken, refreshErr := c.refreshFunc(ctx)
+					if refreshErr != nil {
+						// If refresh fails, mark as unrecoverable (don't retry)
+						// This typically means refresh token is invalid/expired
+						// The error message from refreshFunc already includes re-authentication instructions
+						return retry.Unrecoverable(fmt.Errorf("token refresh failed: %w", refreshErr))
+					}
 
-				// Update token in client
-				c.SetToken(newToken)
+					// Update token in client
+					c.SetToken(newToken)
+				}
 				refreshed = true
 
 				// Retry the original request with new token
