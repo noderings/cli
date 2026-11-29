@@ -61,6 +61,31 @@ func TestLiqoUpgradeArgsResetsThenReusesAndSetsImageTag(t *testing.T) {
 	}
 }
 
+func TestNewLiqoUpgradeRejectsHelmSetSeparators(t *testing.T) {
+	t.Parallel()
+	for _, version := range []string{
+		"0.0.0-foo,clusterId=injected",
+		"v0.0.0-foo,clusterId=injected",
+		"0.0.0-foo=bar",
+	} {
+		if _, err := NewLiqoUpgrade("", version, "", ""); err == nil {
+			t.Fatalf("version %q accepted", version)
+		}
+	}
+
+	u := LiqoUpgrade{
+		Chart:        "/tmp/liqo",
+		ChartVersion: "0.0.0-ok",
+		ImageTag:     "v0.0.0-ok,clusterId=injected",
+		Release:      liqoHelmRelease,
+		Namespace:    config.DefaultLiqoNamespace,
+		Timeout:      defaultLiqoHelmTimeout,
+	}
+	if err := u.Validate(); err == nil {
+		t.Fatal("image tag with a comma accepted")
+	}
+}
+
 func TestLiqoUpgradeArgsLocalChartOmitsVersion(t *testing.T) {
 	t.Parallel()
 	u, err := NewLiqoUpgrade("/tmp/liqo", "v0.0.0-deadbeef", "", "5m")

@@ -72,6 +72,21 @@ func (u LiqoUpgrade) Validate() error {
 	if isOCIRef(u.Chart) && strings.TrimSpace(u.ChartVersion) == "" {
 		return fmt.Errorf("liqo chart version is required for an OCI chart")
 	}
+	// Helm splits one --set-string value on commas, so a comma in the tag can
+	// inject another key=value pair. Reject the separators before argv is built.
+	if err := rejectHelmSetSeparators("liqo chart version", u.ChartVersion); err != nil {
+		return err
+	}
+	if err := rejectHelmSetSeparators("liqo image tag", u.ImageTag); err != nil {
+		return err
+	}
+	return nil
+}
+
+func rejectHelmSetSeparators(field, value string) error {
+	if strings.ContainsAny(value, ",=") {
+		return fmt.Errorf("%s %q must not contain ',' or '='", field, value)
+	}
 	return nil
 }
 
