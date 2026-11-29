@@ -47,6 +47,15 @@ nr cluster register --resume --name <same-name> --org-id <org-uuid>
 
 Checkpoints live under `~/.nr/`. Use `nr cluster status` and `nr cluster debug` for details.
 
+**Upgrade Liqo and the operator (no hypervisor tokens)**
+
+```bash
+nr cluster liqo upgrade
+nr cluster operator upgrade
+```
+
+`nr cluster liqo upgrade` reuses the Liqo cluster id and Helm values, applies the chart CRDs, and sets the image tag. It does not need `NR_API_TOKEN` or `--org-id`. The gateway restarts and the peer can show Error until it returns to Connected.
+
 **Upgrade operator charts (no hypervisor tokens)**
 
 ```bash

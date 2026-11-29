@@ -919,7 +919,7 @@ func handleResume(cmd *cobra.Command, ctx context.Context, stateManager *state.M
 		if err := runPostRegisterVerify(ctx, apiClient, log, installState.AgentID, registerOpts); err != nil {
 			return err
 		}
-		log.Info("Tip: upgrade charts with 'nr cluster operator upgrade', or --resume --reinstall-operator")
+		log.Info("Tip: upgrade with 'nr cluster liqo upgrade' and 'nr cluster operator upgrade', or --resume --reinstall-operator")
 		return nil
 	}
 

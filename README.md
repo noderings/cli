@@ -72,11 +72,14 @@ If registration is interrupted:
 nr cluster register --resume --name edge-ams-01 --org-id <org-uuid>
 ```
 
-Upgrade the operator later without re-entering hypervisor tokens:
+Upgrade an existing agent without re-entering hypervisor tokens:
 
 ```bash
+nr cluster liqo upgrade
 nr cluster operator upgrade
 ```
+
+`nr cluster liqo upgrade` moves Liqo to the pinned chart and image and keeps the cluster id. The gateway restarts, so the peer can blip. `nr cluster operator upgrade` moves the hypervisor operator chart and image.
 
 `nr cluster register --resume --reinstall-operator` also reuses existing Secrets unless you pass credentials (that path is for rotating tokens).
 
@@ -87,6 +90,7 @@ nr auth status
 nr cluster status --name edge-ams-01
 nr cluster verify --name edge-ams-01
 nr cluster health --name edge-ams-01
+nr cluster liqo upgrade
 nr cluster operator upgrade
 nr cluster deregister --name edge-ams-01
 ```
