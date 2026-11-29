@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.21] - 2026-11-29
+
 ### Added
 
 - `nr cluster liqo upgrade` upgrades an existing Liqo release to the pinned Harbor chart. It applies the chart CRDs, then runs Helm with `--reset-then-reuse-values` so the cluster id and provider values stay. It does not ask for a hypervisor token. Run it on the agent together with `nr cluster operator upgrade`.
