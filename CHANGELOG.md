@@ -7,15 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.20] - 2026-11-29
+
 ### Changed
 
 - Pin Liqo and liqoctl to `v0.0.0-6870864e` (`oci://harbor.noderings.com/nrings/liqo:0.0.0-6870864e`). This is the build running on neo. A provider that does not serve one custom resource no longer blocks reflection of the others.
-
-## [1.0.20] - 2026-11-24
-
-### Changed
-
 - Pin `nr cluster register` / `nr cluster operator upgrade` operator charts to Proxmox, SolusVM, VirtFusion, and Pterodactyl `0.1.13`. Harbor image tags are `v0.1.13`. The operators keep their state under the annotation Liqo preserves, so they no longer re-handle every resource each minute; this fixes slow reinstalls and consoles that time out.
+
+### Fixed
+
+- Concurrent API calls refresh an expired token once.
 
 ## [1.0.19] - 2026-11-23
 
