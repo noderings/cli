@@ -3,7 +3,6 @@ package cli
 import (
 	"context"
 	"fmt"
-	"strings"
 
 	"github.com/spf13/cobra"
 
@@ -92,7 +91,7 @@ func runClusterLiqoUpgrade(cmd *cobra.Command, args []string) error {
 		return err
 	}
 	if dryRun {
-		_, err := fmt.Fprintf(cmd.OutOrStdout(), "kubectl apply --server-side --force-conflicts -f <chart>/charts/liqo-crds/crds\nhelm %s\n", strings.Join(install.LiqoUpgradeArgs(u), " "))
+		_, err := fmt.Fprint(cmd.OutOrStdout(), install.LiqoUpgradeDryRun(u))
 		return err
 	}
 	log.Infof("Liqo upgrade target chart %s tag %s", u.ChartVersion, u.ImageTag)

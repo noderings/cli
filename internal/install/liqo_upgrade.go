@@ -11,12 +11,13 @@ import (
 )
 
 const (
-	liqoHelmRelease        = "liqo"
-	liqoHelmValueTag       = "tag"
-	liqoCRDRelDir          = "charts/liqo-crds/crds"
-	defaultLiqoHelmTimeout = "10m"
-	helmFlagWait           = "--wait"
-	helmFlagTimeout        = "--timeout"
+	liqoHelmRelease            = "liqo"
+	liqoHelmValueTag           = "tag"
+	liqoCRDRelDir              = "charts/liqo-crds/crds"
+	liqoPulledChartPlaceholder = "<pulled-chart>"
+	defaultLiqoHelmTimeout     = "10m"
+	helmFlagWait               = "--wait"
+	helmFlagTimeout            = "--timeout"
 )
 
 // LiqoUpgrade is an in-place Helm upgrade of an existing provider Liqo release.
@@ -97,10 +98,34 @@ func LiqoUpgradeArgs(u LiqoUpgrade) []string {
 func LiqoCRDDir(chartPath string) (string, error) {
 	dir := filepath.Join(chartPath, liqoCRDRelDir)
 	st, err := os.Stat(dir)
-	if err != nil || !st.IsDir() {
-		return "", fmt.Errorf("liqo chart %s has no CRD directory %s", chartPath, dir)
+	if err != nil {
+		return "", fmt.Errorf("liqo chart %s CRD directory %s: %w", chartPath, dir, err)
+	}
+	if !st.IsDir() {
+		return "", fmt.Errorf("liqo chart %s CRD path %s is not a directory", chartPath, dir)
 	}
 	return dir, nil
+}
+
+// LiqoUpgradeDryRun is the command sequence UpgradeLiqoRelease runs.
+// An OCI chart is pulled first. Helm then upgrades that extracted chart, so the
+// upgrade argv has no --version.
+func LiqoUpgradeDryRun(u LiqoUpgrade) string {
+	chartPath := u.Chart
+	var b strings.Builder
+	if isOCIRef(u.Chart) {
+		fmt.Fprintf(&b, "helm pull %s --version %s\n", u.Chart, u.ChartVersion)
+		chartPath = liqoPulledChartPlaceholder
+	}
+	fmt.Fprintf(&b, "kubectl apply --server-side --force-conflicts -f %s/%s\n", chartPath, liqoCRDRelDir)
+	fmt.Fprintf(&b, "helm %s\n", strings.Join(liqoExecutedUpgradeArgs(u, chartPath), " "))
+	return b.String()
+}
+
+func liqoExecutedUpgradeArgs(u LiqoUpgrade, chartPath string) []string {
+	run := u
+	run.Chart = chartPath
+	return LiqoUpgradeArgs(run)
 }
 
 // UpgradeLiqoRelease applies the chart CRDs, then upgrades the existing release.
@@ -138,9 +163,7 @@ func UpgradeLiqoRelease(ctx context.Context, u LiqoUpgrade, logger Logger) error
 		return fmt.Errorf("apply liqo CRDs: %w", err)
 	}
 
-	run := u
-	run.Chart = chartPath
-	args := LiqoUpgradeArgs(run)
+	args := liqoExecutedUpgradeArgs(u, chartPath)
 	logger.Infof("Upgrading Liqo chart %s tag=%s (reusing the existing cluster id)...", u.ChartVersion, u.ImageTag)
 	if err := runCmd(ctx, binHelm, args...); err != nil {
 		return fmt.Errorf("helm upgrade: %w", err)

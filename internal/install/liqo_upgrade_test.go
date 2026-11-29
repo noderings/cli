@@ -1,6 +1,7 @@
 package install
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 	"strings"
@@ -92,7 +93,115 @@ func TestLiqoCRDDir(t *testing.T) {
 	if err != nil || got != dir {
 		t.Fatalf("dir=%q err=%v", got, err)
 	}
-	if _, err := LiqoCRDDir(t.TempDir()); err == nil {
-		t.Fatal("expected missing CRD directory to fail")
+	missing, err := LiqoCRDDir(t.TempDir())
+	if err == nil || missing != "" || !strings.Contains(err.Error(), "CRD directory") {
+		t.Fatalf("missing dir=%q err=%v", missing, err)
 	}
+
+	fileRoot := t.TempDir()
+	crdFile := filepath.Join(fileRoot, liqoCRDRelDir)
+	if err := os.MkdirAll(filepath.Dir(crdFile), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(crdFile, []byte("not-a-dir"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := LiqoCRDDir(fileRoot); err == nil || !strings.Contains(err.Error(), "not a directory") {
+		t.Fatalf("file path err=%v", err)
+	}
+}
+
+func TestLiqoUpgradeDryRunUsesExtractedChart(t *testing.T) {
+	t.Parallel()
+	u, err := NewLiqoUpgrade("", "", "/tmp/kubeconfig", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	out := LiqoUpgradeDryRun(u)
+	if !strings.Contains(out, "helm pull "+config.DefaultLiqoChartOCI+" --version "+config.DefaultLiqoChartVersion+"\n") {
+		t.Fatalf("missing pull: %s", out)
+	}
+	upgrade := out[strings.LastIndex(out, "helm upgrade "):]
+	if strings.Contains(upgrade, helmFlagVersion) {
+		t.Fatalf("extracted chart upgrade must not pass %s: %s", helmFlagVersion, upgrade)
+	}
+	if !strings.Contains(upgrade, liqoPulledChartPlaceholder) {
+		t.Fatalf("upgrade must use the pulled chart: %s", upgrade)
+	}
+	if !strings.Contains(out, liqoPulledChartPlaceholder+"/"+liqoCRDRelDir) {
+		t.Fatalf("CRDs must come from the pulled chart: %s", out)
+	}
+}
+
+func TestUpgradeLiqoReleaseMissingReleaseDoesNotUpgrade(t *testing.T) {
+	calls := filepath.Join(t.TempDir(), "calls")
+	installFakeHelm(t, calls, "status")
+	u, err := NewLiqoUpgrade("", "", "/tmp/kubeconfig", "1m")
+	if err != nil {
+		t.Fatal(err)
+	}
+	err = UpgradeLiqoRelease(context.Background(), u, nil)
+	if err == nil || !strings.Contains(err.Error(), "no Liqo Helm release") {
+		t.Fatalf("err=%v", err)
+	}
+	got, err := os.ReadFile(calls)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(got), helmCmdUpgrade) {
+		t.Fatalf("upgrade ran without a release: %s", got)
+	}
+}
+
+func TestUpgradeLiqoReleaseUpgradesExtractedChart(t *testing.T) {
+	chart := t.TempDir()
+	if err := os.WriteFile(filepath.Join(chart, helmChartFile), []byte("apiVersion: v2\nname: liqo\nversion: 0.0.0\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(chart, liqoCRDRelDir), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	calls := filepath.Join(t.TempDir(), "calls")
+	installFakeHelm(t, calls, "")
+	u, err := NewLiqoUpgrade(chart, "", "/tmp/kubeconfig", "1m")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := UpgradeLiqoRelease(context.Background(), u, nil); err != nil {
+		t.Fatal(err)
+	}
+	got, err := os.ReadFile(calls)
+	if err != nil {
+		t.Fatal(err)
+	}
+	text := string(got)
+	if !strings.Contains(text, helmCmdUpgrade+" "+liqoHelmRelease+" "+chart) {
+		t.Fatalf("upgrade did not use the extracted chart: %s", text)
+	}
+	if strings.Contains(text, helmFlagVersion) {
+		t.Fatalf("local upgrade passed %s: %s", helmFlagVersion, text)
+	}
+	if !strings.Contains(text, "kubectl apply") || !strings.Contains(text, filepath.Join(chart, liqoCRDRelDir)) {
+		t.Fatalf("CRDs were not applied from the chart: %s", text)
+	}
+}
+
+// installFakeHelm puts helm and kubectl on PATH. statusFail of "status" makes
+// helm status report a missing release. An empty statusFail makes both succeed.
+func installFakeHelm(t *testing.T, calls, statusFail string) {
+	t.Helper()
+	bin := t.TempDir()
+	helm := "#!/bin/sh\nprintf '%s\\n' \"helm $*\" >> " + calls + "\n"
+	if statusFail == "status" {
+		helm += "if [ \"$1\" = status ]; then echo \"Error: release: not found\" >&2; exit 1; fi\n"
+	}
+	helm += "exit 0\n"
+	kubectl := "#!/bin/sh\nprintf '%s\\n' \"kubectl $*\" >> " + calls + "\nexit 0\n"
+	if err := os.WriteFile(filepath.Join(bin, "helm"), []byte(helm), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(bin, "kubectl"), []byte(kubectl), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
 }
