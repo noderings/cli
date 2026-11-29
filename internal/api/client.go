@@ -248,7 +248,9 @@ func (c *Client) DoWithAutoRefresh(ctx context.Context, maxRetries uint, fn func
 
 	// Execute with retry logic
 	err = c.WithRetry(ctx, maxRetries, func() error {
-		// Make the API call
+		// Snapshot the token this attempt will send. Reading it after a 401
+		// returns can already observe another goroutine's refresh.
+		sentToken := c.GetToken()
 		var callErr error
 		resp, callErr = fn()
 		if callErr != nil {
@@ -257,9 +259,6 @@ func (c *Client) DoWithAutoRefresh(ctx context.Context, maxRetries uint, fn func
 
 		// Check for 401 Unauthorized - try to refresh token once
 		if resp.StatusCode == http.StatusUnauthorized && !refreshed && c.refreshFunc != nil {
-			// Captured before waiting on the lock. A caller that arrives after another
-			// goroutine has already refreshed must not refresh again.
-			staleToken := c.GetToken()
 			// Acquire mutex to prevent concurrent refresh attempts
 			select {
 			case c.refreshMutex <- struct{}{}:
@@ -269,7 +268,7 @@ func (c *Client) DoWithAutoRefresh(ctx context.Context, maxRetries uint, fn func
 				// Close the response body before refreshing
 				_ = resp.Body.Close()
 
-				if c.GetToken() == staleToken {
+				if c.GetToken() == sentToken {
 					// Refresh token
 					newToken, refreshErr := c.refreshFunc(ctx)
 					if refreshErr != nil {
