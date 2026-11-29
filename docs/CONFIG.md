@@ -107,4 +107,4 @@ This is not a `--hypervisor-driver` value. Register the hypervisor agent first, 
 
 Registration checkpoints live under `~/.nr/`. Do not copy these directories between machines.
 
-Never commit tokens, kubeconfigs, or instances files to version control. If a hypervisor token leaked, rotate it and re-run `nr cluster register --resume --reinstall-operator` with the new credentials (env or instances file). Chart-only upgrades use `nr cluster operator upgrade` and do not rewrite Secrets.
+Never commit tokens, kubeconfigs, or instances files to version control. If a hypervisor token leaked, rotate it and re-run `nr cluster register --resume --reinstall-operator` with the new credentials (env or instances file). Chart-only upgrades use `nr cluster liqo upgrade` and `nr cluster operator upgrade`. Neither rewrites Secrets.
