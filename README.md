@@ -95,6 +95,9 @@ nr cluster operator upgrade
 nr cluster deregister --name edge-ams-01
 ```
 
+Domain names (search, register, transfer, renew, nameservers, DNSSEC, auto-renew) are under
+`nr domain`; see [Domains](docs/DOMAINS.md).
+
 Diagnostic messages go to **stderr**. Use `--output json` when you need machine-readable **stdout**. Exit codes: `0` success, `1` runtime failure, `2` usage error.
 
 ## Configuration
@@ -105,6 +108,7 @@ Optional config lives at `~/.nr/config.yaml`. Production API default is `https:/
 
 - [Install](docs/INSTALL.md)
 - [Configuration](docs/CONFIG.md)
+- [Domains](docs/DOMAINS.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Security](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)

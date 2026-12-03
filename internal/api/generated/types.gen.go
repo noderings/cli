@@ -52,6 +52,399 @@ func (e V1AgentGatewayRegion) Valid() bool {
 	}
 }
 
+// Defines values for V1DomainAvailability.
+const (
+	DOMAINAVAILABILITYAVAILABLE   V1DomainAvailability = "DOMAIN_AVAILABILITY_AVAILABLE"
+	DOMAINAVAILABILITYBLOCKED     V1DomainAvailability = "DOMAIN_AVAILABILITY_BLOCKED"
+	DOMAINAVAILABILITYINVALID     V1DomainAvailability = "DOMAIN_AVAILABILITY_INVALID"
+	DOMAINAVAILABILITYPREMIUM     V1DomainAvailability = "DOMAIN_AVAILABILITY_PREMIUM"
+	DOMAINAVAILABILITYRESERVED    V1DomainAvailability = "DOMAIN_AVAILABILITY_RESERVED"
+	DOMAINAVAILABILITYTAKEN       V1DomainAvailability = "DOMAIN_AVAILABILITY_TAKEN"
+	DOMAINAVAILABILITYUNKNOWN     V1DomainAvailability = "DOMAIN_AVAILABILITY_UNKNOWN"
+	DOMAINAVAILABILITYUNSPECIFIED V1DomainAvailability = "DOMAIN_AVAILABILITY_UNSPECIFIED"
+	DOMAINAVAILABILITYUNSUPPORTED V1DomainAvailability = "DOMAIN_AVAILABILITY_UNSUPPORTED"
+)
+
+// Valid indicates whether the value is a known member of the V1DomainAvailability enum.
+func (e V1DomainAvailability) Valid() bool {
+	switch e {
+	case DOMAINAVAILABILITYAVAILABLE:
+		return true
+	case DOMAINAVAILABILITYBLOCKED:
+		return true
+	case DOMAINAVAILABILITYINVALID:
+		return true
+	case DOMAINAVAILABILITYPREMIUM:
+		return true
+	case DOMAINAVAILABILITYRESERVED:
+		return true
+	case DOMAINAVAILABILITYTAKEN:
+		return true
+	case DOMAINAVAILABILITYUNKNOWN:
+		return true
+	case DOMAINAVAILABILITYUNSPECIFIED:
+		return true
+	case DOMAINAVAILABILITYUNSUPPORTED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for V1DomainContactKind.
+const (
+	DOMAINCONTACTKINDINDIVIDUAL   V1DomainContactKind = "DOMAIN_CONTACT_KIND_INDIVIDUAL"
+	DOMAINCONTACTKINDORGANIZATION V1DomainContactKind = "DOMAIN_CONTACT_KIND_ORGANIZATION"
+	DOMAINCONTACTKINDUNSPECIFIED  V1DomainContactKind = "DOMAIN_CONTACT_KIND_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the V1DomainContactKind enum.
+func (e V1DomainContactKind) Valid() bool {
+	switch e {
+	case DOMAINCONTACTKINDINDIVIDUAL:
+		return true
+	case DOMAINCONTACTKINDORGANIZATION:
+		return true
+	case DOMAINCONTACTKINDUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for V1DomainDnssecMode.
+const (
+	DOMAINDNSSECMODECUSTOM      V1DomainDnssecMode = "DOMAIN_DNSSEC_MODE_CUSTOM"
+	DOMAINDNSSECMODEMANAGED     V1DomainDnssecMode = "DOMAIN_DNSSEC_MODE_MANAGED"
+	DOMAINDNSSECMODEOFF         V1DomainDnssecMode = "DOMAIN_DNSSEC_MODE_OFF"
+	DOMAINDNSSECMODEUNSPECIFIED V1DomainDnssecMode = "DOMAIN_DNSSEC_MODE_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the V1DomainDnssecMode enum.
+func (e V1DomainDnssecMode) Valid() bool {
+	switch e {
+	case DOMAINDNSSECMODECUSTOM:
+		return true
+	case DOMAINDNSSECMODEMANAGED:
+		return true
+	case DOMAINDNSSECMODEOFF:
+		return true
+	case DOMAINDNSSECMODEUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for V1DomainDnssecStatus.
+const (
+	DOMAINDNSSECSTATUSACTIVE      V1DomainDnssecStatus = "DOMAIN_DNSSEC_STATUS_ACTIVE"
+	DOMAINDNSSECSTATUSDISABLING   V1DomainDnssecStatus = "DOMAIN_DNSSEC_STATUS_DISABLING"
+	DOMAINDNSSECSTATUSMISMATCH    V1DomainDnssecStatus = "DOMAIN_DNSSEC_STATUS_MISMATCH"
+	DOMAINDNSSECSTATUSPENDING     V1DomainDnssecStatus = "DOMAIN_DNSSEC_STATUS_PENDING"
+	DOMAINDNSSECSTATUSUNSIGNED    V1DomainDnssecStatus = "DOMAIN_DNSSEC_STATUS_UNSIGNED"
+	DOMAINDNSSECSTATUSUNSPECIFIED V1DomainDnssecStatus = "DOMAIN_DNSSEC_STATUS_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the V1DomainDnssecStatus enum.
+func (e V1DomainDnssecStatus) Valid() bool {
+	switch e {
+	case DOMAINDNSSECSTATUSACTIVE:
+		return true
+	case DOMAINDNSSECSTATUSDISABLING:
+		return true
+	case DOMAINDNSSECSTATUSMISMATCH:
+		return true
+	case DOMAINDNSSECSTATUSPENDING:
+		return true
+	case DOMAINDNSSECSTATUSUNSIGNED:
+		return true
+	case DOMAINDNSSECSTATUSUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for V1DomainHold.
+const (
+	DOMAINHOLDABUSE          V1DomainHold = "DOMAIN_HOLD_ABUSE"
+	DOMAINHOLDADMIN          V1DomainHold = "DOMAIN_HOLD_ADMIN"
+	DOMAINHOLDPAYMENTDISPUTE V1DomainHold = "DOMAIN_HOLD_PAYMENT_DISPUTE"
+	DOMAINHOLDUDRP           V1DomainHold = "DOMAIN_HOLD_UDRP"
+	DOMAINHOLDUNPAID         V1DomainHold = "DOMAIN_HOLD_UNPAID"
+	DOMAINHOLDUNSPECIFIED    V1DomainHold = "DOMAIN_HOLD_UNSPECIFIED"
+	DOMAINHOLDVERIFICATION   V1DomainHold = "DOMAIN_HOLD_VERIFICATION"
+)
+
+// Valid indicates whether the value is a known member of the V1DomainHold enum.
+func (e V1DomainHold) Valid() bool {
+	switch e {
+	case DOMAINHOLDABUSE:
+		return true
+	case DOMAINHOLDADMIN:
+		return true
+	case DOMAINHOLDPAYMENTDISPUTE:
+		return true
+	case DOMAINHOLDUDRP:
+		return true
+	case DOMAINHOLDUNPAID:
+		return true
+	case DOMAINHOLDUNSPECIFIED:
+		return true
+	case DOMAINHOLDVERIFICATION:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for V1DomainNsMode.
+const (
+	DOMAINNSMODECUSTOM      V1DomainNsMode = "DOMAIN_NS_MODE_CUSTOM"
+	DOMAINNSMODENODERINGS   V1DomainNsMode = "DOMAIN_NS_MODE_NODERINGS"
+	DOMAINNSMODEUNSPECIFIED V1DomainNsMode = "DOMAIN_NS_MODE_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the V1DomainNsMode enum.
+func (e V1DomainNsMode) Valid() bool {
+	switch e {
+	case DOMAINNSMODECUSTOM:
+		return true
+	case DOMAINNSMODENODERINGS:
+		return true
+	case DOMAINNSMODEUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for V1DomainOrderItemKind.
+const (
+	DOMAINORDERITEMKINDPRIVACY     V1DomainOrderItemKind = "DOMAIN_ORDER_ITEM_KIND_PRIVACY"
+	DOMAINORDERITEMKINDREGISTER    V1DomainOrderItemKind = "DOMAIN_ORDER_ITEM_KIND_REGISTER"
+	DOMAINORDERITEMKINDRENEW       V1DomainOrderItemKind = "DOMAIN_ORDER_ITEM_KIND_RENEW"
+	DOMAINORDERITEMKINDRESTORE     V1DomainOrderItemKind = "DOMAIN_ORDER_ITEM_KIND_RESTORE"
+	DOMAINORDERITEMKINDTRANSFERIN  V1DomainOrderItemKind = "DOMAIN_ORDER_ITEM_KIND_TRANSFER_IN"
+	DOMAINORDERITEMKINDUNSPECIFIED V1DomainOrderItemKind = "DOMAIN_ORDER_ITEM_KIND_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the V1DomainOrderItemKind enum.
+func (e V1DomainOrderItemKind) Valid() bool {
+	switch e {
+	case DOMAINORDERITEMKINDPRIVACY:
+		return true
+	case DOMAINORDERITEMKINDREGISTER:
+		return true
+	case DOMAINORDERITEMKINDRENEW:
+		return true
+	case DOMAINORDERITEMKINDRESTORE:
+		return true
+	case DOMAINORDERITEMKINDTRANSFERIN:
+		return true
+	case DOMAINORDERITEMKINDUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for V1DomainOrderItemStage.
+const (
+	DOMAINORDERITEMSTAGEDNS         V1DomainOrderItemStage = "DOMAIN_ORDER_ITEM_STAGE_DNS"
+	DOMAINORDERITEMSTAGEDNSSEC      V1DomainOrderItemStage = "DOMAIN_ORDER_ITEM_STAGE_DNSSEC"
+	DOMAINORDERITEMSTAGEDONE        V1DomainOrderItemStage = "DOMAIN_ORDER_ITEM_STAGE_DONE"
+	DOMAINORDERITEMSTAGEFAILED      V1DomainOrderItemStage = "DOMAIN_ORDER_ITEM_STAGE_FAILED"
+	DOMAINORDERITEMSTAGEPENDING     V1DomainOrderItemStage = "DOMAIN_ORDER_ITEM_STAGE_PENDING"
+	DOMAINORDERITEMSTAGEREGISTERING V1DomainOrderItemStage = "DOMAIN_ORDER_ITEM_STAGE_REGISTERING"
+	DOMAINORDERITEMSTAGEUNSPECIFIED V1DomainOrderItemStage = "DOMAIN_ORDER_ITEM_STAGE_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the V1DomainOrderItemStage enum.
+func (e V1DomainOrderItemStage) Valid() bool {
+	switch e {
+	case DOMAINORDERITEMSTAGEDNS:
+		return true
+	case DOMAINORDERITEMSTAGEDNSSEC:
+		return true
+	case DOMAINORDERITEMSTAGEDONE:
+		return true
+	case DOMAINORDERITEMSTAGEFAILED:
+		return true
+	case DOMAINORDERITEMSTAGEPENDING:
+		return true
+	case DOMAINORDERITEMSTAGEREGISTERING:
+		return true
+	case DOMAINORDERITEMSTAGEUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for V1DomainOrderItemState.
+const (
+	DOMAINORDERITEMSTATECANCELED    V1DomainOrderItemState = "DOMAIN_ORDER_ITEM_STATE_CANCELED"
+	DOMAINORDERITEMSTATEFAILED      V1DomainOrderItemState = "DOMAIN_ORDER_ITEM_STATE_FAILED"
+	DOMAINORDERITEMSTATEPENDING     V1DomainOrderItemState = "DOMAIN_ORDER_ITEM_STATE_PENDING"
+	DOMAINORDERITEMSTATESUBMITTED   V1DomainOrderItemState = "DOMAIN_ORDER_ITEM_STATE_SUBMITTED"
+	DOMAINORDERITEMSTATESUCCEEDED   V1DomainOrderItemState = "DOMAIN_ORDER_ITEM_STATE_SUCCEEDED"
+	DOMAINORDERITEMSTATEUNSPECIFIED V1DomainOrderItemState = "DOMAIN_ORDER_ITEM_STATE_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the V1DomainOrderItemState enum.
+func (e V1DomainOrderItemState) Valid() bool {
+	switch e {
+	case DOMAINORDERITEMSTATECANCELED:
+		return true
+	case DOMAINORDERITEMSTATEFAILED:
+		return true
+	case DOMAINORDERITEMSTATEPENDING:
+		return true
+	case DOMAINORDERITEMSTATESUBMITTED:
+		return true
+	case DOMAINORDERITEMSTATESUCCEEDED:
+		return true
+	case DOMAINORDERITEMSTATEUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for V1DomainOrderState.
+const (
+	DOMAINORDERSTATEAUTHORIZED         V1DomainOrderState = "DOMAIN_ORDER_STATE_AUTHORIZED"
+	DOMAINORDERSTATEAWAITINGPAYMENT    V1DomainOrderState = "DOMAIN_ORDER_STATE_AWAITING_PAYMENT"
+	DOMAINORDERSTATECANCELED           V1DomainOrderState = "DOMAIN_ORDER_STATE_CANCELED"
+	DOMAINORDERSTATECOMPLETED          V1DomainOrderState = "DOMAIN_ORDER_STATE_COMPLETED"
+	DOMAINORDERSTATEDRAFT              V1DomainOrderState = "DOMAIN_ORDER_STATE_DRAFT"
+	DOMAINORDERSTATEEXPIRED            V1DomainOrderState = "DOMAIN_ORDER_STATE_EXPIRED"
+	DOMAINORDERSTATEFAILED             V1DomainOrderState = "DOMAIN_ORDER_STATE_FAILED"
+	DOMAINORDERSTATEINREVIEW           V1DomainOrderState = "DOMAIN_ORDER_STATE_IN_REVIEW"
+	DOMAINORDERSTATEPARTIALLYCOMPLETED V1DomainOrderState = "DOMAIN_ORDER_STATE_PARTIALLY_COMPLETED"
+	DOMAINORDERSTATEPROCESSING         V1DomainOrderState = "DOMAIN_ORDER_STATE_PROCESSING"
+	DOMAINORDERSTATEQUOTED             V1DomainOrderState = "DOMAIN_ORDER_STATE_QUOTED"
+	DOMAINORDERSTATEUNSPECIFIED        V1DomainOrderState = "DOMAIN_ORDER_STATE_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the V1DomainOrderState enum.
+func (e V1DomainOrderState) Valid() bool {
+	switch e {
+	case DOMAINORDERSTATEAUTHORIZED:
+		return true
+	case DOMAINORDERSTATEAWAITINGPAYMENT:
+		return true
+	case DOMAINORDERSTATECANCELED:
+		return true
+	case DOMAINORDERSTATECOMPLETED:
+		return true
+	case DOMAINORDERSTATEDRAFT:
+		return true
+	case DOMAINORDERSTATEEXPIRED:
+		return true
+	case DOMAINORDERSTATEFAILED:
+		return true
+	case DOMAINORDERSTATEINREVIEW:
+		return true
+	case DOMAINORDERSTATEPARTIALLYCOMPLETED:
+		return true
+	case DOMAINORDERSTATEPROCESSING:
+		return true
+	case DOMAINORDERSTATEQUOTED:
+		return true
+	case DOMAINORDERSTATEUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for V1DomainTransferInState.
+const (
+	DOMAINTRANSFERINSTATEAUTHCODEREJECTED V1DomainTransferInState = "DOMAIN_TRANSFER_IN_STATE_AUTH_CODE_REJECTED"
+	DOMAINTRANSFERINSTATECOMPLETED        V1DomainTransferInState = "DOMAIN_TRANSFER_IN_STATE_COMPLETED"
+	DOMAINTRANSFERINSTATEFAILED           V1DomainTransferInState = "DOMAIN_TRANSFER_IN_STATE_FAILED"
+	DOMAINTRANSFERINSTATENONE             V1DomainTransferInState = "DOMAIN_TRANSFER_IN_STATE_NONE"
+	DOMAINTRANSFERINSTATEPENDING          V1DomainTransferInState = "DOMAIN_TRANSFER_IN_STATE_PENDING"
+	DOMAINTRANSFERINSTATEUNSPECIFIED      V1DomainTransferInState = "DOMAIN_TRANSFER_IN_STATE_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the V1DomainTransferInState enum.
+func (e V1DomainTransferInState) Valid() bool {
+	switch e {
+	case DOMAINTRANSFERINSTATEAUTHCODEREJECTED:
+		return true
+	case DOMAINTRANSFERINSTATECOMPLETED:
+		return true
+	case DOMAINTRANSFERINSTATEFAILED:
+		return true
+	case DOMAINTRANSFERINSTATENONE:
+		return true
+	case DOMAINTRANSFERINSTATEPENDING:
+		return true
+	case DOMAINTRANSFERINSTATEUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for V1DomainTransferOutState.
+const (
+	DOMAINTRANSFEROUTSTATEAPPROVED    V1DomainTransferOutState = "DOMAIN_TRANSFER_OUT_STATE_APPROVED"
+	DOMAINTRANSFEROUTSTATECOMPLETED   V1DomainTransferOutState = "DOMAIN_TRANSFER_OUT_STATE_COMPLETED"
+	DOMAINTRANSFEROUTSTATENONE        V1DomainTransferOutState = "DOMAIN_TRANSFER_OUT_STATE_NONE"
+	DOMAINTRANSFEROUTSTATEPENDING     V1DomainTransferOutState = "DOMAIN_TRANSFER_OUT_STATE_PENDING"
+	DOMAINTRANSFEROUTSTATEREJECTED    V1DomainTransferOutState = "DOMAIN_TRANSFER_OUT_STATE_REJECTED"
+	DOMAINTRANSFEROUTSTATEUNSPECIFIED V1DomainTransferOutState = "DOMAIN_TRANSFER_OUT_STATE_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the V1DomainTransferOutState enum.
+func (e V1DomainTransferOutState) Valid() bool {
+	switch e {
+	case DOMAINTRANSFEROUTSTATEAPPROVED:
+		return true
+	case DOMAINTRANSFEROUTSTATECOMPLETED:
+		return true
+	case DOMAINTRANSFEROUTSTATENONE:
+		return true
+	case DOMAINTRANSFEROUTSTATEPENDING:
+		return true
+	case DOMAINTRANSFEROUTSTATEREJECTED:
+		return true
+	case DOMAINTRANSFEROUTSTATEUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for V1DomainVerificationStatus.
+const (
+	DOMAINVERIFICATIONSTATUSFAILED      V1DomainVerificationStatus = "DOMAIN_VERIFICATION_STATUS_FAILED"
+	DOMAINVERIFICATIONSTATUSPENDING     V1DomainVerificationStatus = "DOMAIN_VERIFICATION_STATUS_PENDING"
+	DOMAINVERIFICATIONSTATUSUNSPECIFIED V1DomainVerificationStatus = "DOMAIN_VERIFICATION_STATUS_UNSPECIFIED"
+	DOMAINVERIFICATIONSTATUSVERIFIED    V1DomainVerificationStatus = "DOMAIN_VERIFICATION_STATUS_VERIFIED"
+)
+
+// Valid indicates whether the value is a known member of the V1DomainVerificationStatus enum.
+func (e V1DomainVerificationStatus) Valid() bool {
+	switch e {
+	case DOMAINVERIFICATIONSTATUSFAILED:
+		return true
+	case DOMAINVERIFICATIONSTATUSPENDING:
+		return true
+	case DOMAINVERIFICATIONSTATUSUNSPECIFIED:
+		return true
+	case DOMAINVERIFICATIONSTATUSVERIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for V1InboundPeeringState.
 const (
 	INBOUNDPEERINGSTATEFAILED      V1InboundPeeringState = "INBOUND_PEERING_STATE_FAILED"
@@ -127,6 +520,81 @@ func (e V1PlatformDriver) Valid() bool {
 	}
 }
 
+// Defines values for V1RegisteredDomainState.
+const (
+	V1RegisteredDomainStateREGISTEREDDOMAINSTATEACTIVE             V1RegisteredDomainState = "REGISTERED_DOMAIN_STATE_ACTIVE"
+	V1RegisteredDomainStateREGISTEREDDOMAINSTATEDELETED            V1RegisteredDomainState = "REGISTERED_DOMAIN_STATE_DELETED"
+	V1RegisteredDomainStateREGISTEREDDOMAINSTATEEXPIRED            V1RegisteredDomainState = "REGISTERED_DOMAIN_STATE_EXPIRED"
+	V1RegisteredDomainStateREGISTEREDDOMAINSTATEEXPIRING           V1RegisteredDomainState = "REGISTERED_DOMAIN_STATE_EXPIRING"
+	V1RegisteredDomainStateREGISTEREDDOMAINSTATEFAILED             V1RegisteredDomainState = "REGISTERED_DOMAIN_STATE_FAILED"
+	V1RegisteredDomainStateREGISTEREDDOMAINSTATEPENDINGDELETE      V1RegisteredDomainState = "REGISTERED_DOMAIN_STATE_PENDING_DELETE"
+	V1RegisteredDomainStateREGISTEREDDOMAINSTATEREDEMPTION         V1RegisteredDomainState = "REGISTERED_DOMAIN_STATE_REDEMPTION"
+	V1RegisteredDomainStateREGISTEREDDOMAINSTATEREGISTERING        V1RegisteredDomainState = "REGISTERED_DOMAIN_STATE_REGISTERING"
+	V1RegisteredDomainStateREGISTEREDDOMAINSTATETRANSFERINPENDING  V1RegisteredDomainState = "REGISTERED_DOMAIN_STATE_TRANSFER_IN_PENDING"
+	V1RegisteredDomainStateREGISTEREDDOMAINSTATETRANSFEROUTPENDING V1RegisteredDomainState = "REGISTERED_DOMAIN_STATE_TRANSFER_OUT_PENDING"
+	V1RegisteredDomainStateREGISTEREDDOMAINSTATETRANSFERREDOUT     V1RegisteredDomainState = "REGISTERED_DOMAIN_STATE_TRANSFERRED_OUT"
+	V1RegisteredDomainStateREGISTEREDDOMAINSTATEUNSPECIFIED        V1RegisteredDomainState = "REGISTERED_DOMAIN_STATE_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the V1RegisteredDomainState enum.
+func (e V1RegisteredDomainState) Valid() bool {
+	switch e {
+	case V1RegisteredDomainStateREGISTEREDDOMAINSTATEACTIVE:
+		return true
+	case V1RegisteredDomainStateREGISTEREDDOMAINSTATEDELETED:
+		return true
+	case V1RegisteredDomainStateREGISTEREDDOMAINSTATEEXPIRED:
+		return true
+	case V1RegisteredDomainStateREGISTEREDDOMAINSTATEEXPIRING:
+		return true
+	case V1RegisteredDomainStateREGISTEREDDOMAINSTATEFAILED:
+		return true
+	case V1RegisteredDomainStateREGISTEREDDOMAINSTATEPENDINGDELETE:
+		return true
+	case V1RegisteredDomainStateREGISTEREDDOMAINSTATEREDEMPTION:
+		return true
+	case V1RegisteredDomainStateREGISTEREDDOMAINSTATEREGISTERING:
+		return true
+	case V1RegisteredDomainStateREGISTEREDDOMAINSTATETRANSFERINPENDING:
+		return true
+	case V1RegisteredDomainStateREGISTEREDDOMAINSTATETRANSFEROUTPENDING:
+		return true
+	case V1RegisteredDomainStateREGISTEREDDOMAINSTATETRANSFERREDOUT:
+		return true
+	case V1RegisteredDomainStateREGISTEREDDOMAINSTATEUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for V1RegistrantChangeState.
+const (
+	REGISTRANTCHANGESTATEAPPROVED    V1RegistrantChangeState = "REGISTRANT_CHANGE_STATE_APPROVED"
+	REGISTRANTCHANGESTATEEXPIRED     V1RegistrantChangeState = "REGISTRANT_CHANGE_STATE_EXPIRED"
+	REGISTRANTCHANGESTATEPENDING     V1RegistrantChangeState = "REGISTRANT_CHANGE_STATE_PENDING"
+	REGISTRANTCHANGESTATEREJECTED    V1RegistrantChangeState = "REGISTRANT_CHANGE_STATE_REJECTED"
+	REGISTRANTCHANGESTATEUNSPECIFIED V1RegistrantChangeState = "REGISTRANT_CHANGE_STATE_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the V1RegistrantChangeState enum.
+func (e V1RegistrantChangeState) Valid() bool {
+	switch e {
+	case REGISTRANTCHANGESTATEAPPROVED:
+		return true
+	case REGISTRANTCHANGESTATEEXPIRED:
+		return true
+	case REGISTRANTCHANGESTATEPENDING:
+		return true
+	case REGISTRANTCHANGESTATEREJECTED:
+		return true
+	case REGISTRANTCHANGESTATEUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for V1ServiceStatus.
 const (
 	SERVICESTATUSMAINTENANCE V1ServiceStatus = "SERVICE_STATUS_MAINTENANCE"
@@ -151,6 +619,93 @@ func (e V1ServiceStatus) Valid() bool {
 	}
 }
 
+// Defines values for V1TldCategory.
+const (
+	TLDCATEGORYBUSINESS    V1TldCategory = "TLD_CATEGORY_BUSINESS"
+	TLDCATEGORYCOMMUNITY   V1TldCategory = "TLD_CATEGORY_COMMUNITY"
+	TLDCATEGORYCOUNTRY     V1TldCategory = "TLD_CATEGORY_COUNTRY"
+	TLDCATEGORYCREATIVE    V1TldCategory = "TLD_CATEGORY_CREATIVE"
+	TLDCATEGORYGENERIC     V1TldCategory = "TLD_CATEGORY_GENERIC"
+	TLDCATEGORYGEOGRAPHIC  V1TldCategory = "TLD_CATEGORY_GEOGRAPHIC"
+	TLDCATEGORYLIFESTYLE   V1TldCategory = "TLD_CATEGORY_LIFESTYLE"
+	TLDCATEGORYOTHER       V1TldCategory = "TLD_CATEGORY_OTHER"
+	TLDCATEGORYSHOPPING    V1TldCategory = "TLD_CATEGORY_SHOPPING"
+	TLDCATEGORYTECH        V1TldCategory = "TLD_CATEGORY_TECH"
+	TLDCATEGORYUNSPECIFIED V1TldCategory = "TLD_CATEGORY_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the V1TldCategory enum.
+func (e V1TldCategory) Valid() bool {
+	switch e {
+	case TLDCATEGORYBUSINESS:
+		return true
+	case TLDCATEGORYCOMMUNITY:
+		return true
+	case TLDCATEGORYCOUNTRY:
+		return true
+	case TLDCATEGORYCREATIVE:
+		return true
+	case TLDCATEGORYGENERIC:
+		return true
+	case TLDCATEGORYGEOGRAPHIC:
+		return true
+	case TLDCATEGORYLIFESTYLE:
+		return true
+	case TLDCATEGORYOTHER:
+		return true
+	case TLDCATEGORYSHOPPING:
+		return true
+	case TLDCATEGORYTECH:
+		return true
+	case TLDCATEGORYUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for V1TldEligibility.
+const (
+	TLDELIGIBILITYANYONE        V1TldEligibility = "TLD_ELIGIBILITY_ANYONE"
+	TLDELIGIBILITYRESIDENTSONLY V1TldEligibility = "TLD_ELIGIBILITY_RESIDENTS_ONLY"
+	TLDELIGIBILITYUNSPECIFIED   V1TldEligibility = "TLD_ELIGIBILITY_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the V1TldEligibility enum.
+func (e V1TldEligibility) Valid() bool {
+	switch e {
+	case TLDELIGIBILITYANYONE:
+		return true
+	case TLDELIGIBILITYRESIDENTSONLY:
+		return true
+	case TLDELIGIBILITYUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for V1TldRiskTier.
+const (
+	TLDRISKTIERHIGH        V1TldRiskTier = "TLD_RISK_TIER_HIGH"
+	TLDRISKTIERNORMAL      V1TldRiskTier = "TLD_RISK_TIER_NORMAL"
+	TLDRISKTIERUNSPECIFIED V1TldRiskTier = "TLD_RISK_TIER_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the V1TldRiskTier enum.
+func (e V1TldRiskTier) Valid() bool {
+	switch e {
+	case TLDRISKTIERHIGH:
+		return true
+	case TLDRISKTIERNORMAL:
+		return true
+	case TLDRISKTIERUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgentServiceListAgentsParamsGatewayRegion.
 const (
 	AgentServiceListAgentsParamsGatewayRegionAGENTGATEWAYREGIONAMS01       AgentServiceListAgentsParamsGatewayRegion = "AGENT_GATEWAY_REGION_AMS01"
@@ -163,6 +718,54 @@ func (e AgentServiceListAgentsParamsGatewayRegion) Valid() bool {
 	case AgentServiceListAgentsParamsGatewayRegionAGENTGATEWAYREGIONAMS01:
 		return true
 	case AgentServiceListAgentsParamsGatewayRegionAGENTGATEWAYREGIONUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RegisteredDomainServiceListRegisteredDomainsParamsStates.
+const (
+	RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEACTIVE             RegisteredDomainServiceListRegisteredDomainsParamsStates = "REGISTERED_DOMAIN_STATE_ACTIVE"
+	RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEDELETED            RegisteredDomainServiceListRegisteredDomainsParamsStates = "REGISTERED_DOMAIN_STATE_DELETED"
+	RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEEXPIRED            RegisteredDomainServiceListRegisteredDomainsParamsStates = "REGISTERED_DOMAIN_STATE_EXPIRED"
+	RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEEXPIRING           RegisteredDomainServiceListRegisteredDomainsParamsStates = "REGISTERED_DOMAIN_STATE_EXPIRING"
+	RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEFAILED             RegisteredDomainServiceListRegisteredDomainsParamsStates = "REGISTERED_DOMAIN_STATE_FAILED"
+	RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEPENDINGDELETE      RegisteredDomainServiceListRegisteredDomainsParamsStates = "REGISTERED_DOMAIN_STATE_PENDING_DELETE"
+	RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEREDEMPTION         RegisteredDomainServiceListRegisteredDomainsParamsStates = "REGISTERED_DOMAIN_STATE_REDEMPTION"
+	RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEREGISTERING        RegisteredDomainServiceListRegisteredDomainsParamsStates = "REGISTERED_DOMAIN_STATE_REGISTERING"
+	RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATETRANSFERINPENDING  RegisteredDomainServiceListRegisteredDomainsParamsStates = "REGISTERED_DOMAIN_STATE_TRANSFER_IN_PENDING"
+	RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATETRANSFEROUTPENDING RegisteredDomainServiceListRegisteredDomainsParamsStates = "REGISTERED_DOMAIN_STATE_TRANSFER_OUT_PENDING"
+	RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATETRANSFERREDOUT     RegisteredDomainServiceListRegisteredDomainsParamsStates = "REGISTERED_DOMAIN_STATE_TRANSFERRED_OUT"
+	RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEUNSPECIFIED        RegisteredDomainServiceListRegisteredDomainsParamsStates = "REGISTERED_DOMAIN_STATE_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the RegisteredDomainServiceListRegisteredDomainsParamsStates enum.
+func (e RegisteredDomainServiceListRegisteredDomainsParamsStates) Valid() bool {
+	switch e {
+	case RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEACTIVE:
+		return true
+	case RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEDELETED:
+		return true
+	case RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEEXPIRED:
+		return true
+	case RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEEXPIRING:
+		return true
+	case RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEFAILED:
+		return true
+	case RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEPENDINGDELETE:
+		return true
+	case RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEREDEMPTION:
+		return true
+	case RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEREGISTERING:
+		return true
+	case RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATETRANSFERINPENDING:
+		return true
+	case RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATETRANSFEROUTPENDING:
+		return true
+	case RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATETRANSFERREDOUT:
+		return true
+	case RegisteredDomainServiceListRegisteredDomainsParamsStatesREGISTEREDDOMAINSTATEUNSPECIFIED:
 		return true
 	default:
 		return false
@@ -184,8 +787,63 @@ type AgentServiceUploadInboundPeeringConfigBody struct {
 	Kubeconfig *string `json:"kubeconfig,omitempty"`
 }
 
+// DomainOrderServiceCheckoutDomainOrderBody defines model for DomainOrderServiceCheckoutDomainOrderBody.
+type DomainOrderServiceCheckoutDomainOrderBody struct {
+	AcceptTermsVersion    *string `json:"acceptTermsVersion,omitempty"`
+	ConfirmBillingCountry *bool   `json:"confirmBillingCountry,omitempty"`
+	EvidenceCountry       *string `json:"evidenceCountry,omitempty"`
+	IdempotencyKey        *string `json:"idempotencyKey,omitempty"`
+	MitConsent            *bool   `json:"mitConsent,omitempty"`
+	PaymentMethodId       *string `json:"paymentMethodId,omitempty"`
+}
+
+// DomainOrderServicePriceDomainOrderBody defines model for DomainOrderServicePriceDomainOrderBody.
+type DomainOrderServicePriceDomainOrderBody struct {
+	ConfirmBillingCountry *bool   `json:"confirmBillingCountry,omitempty"`
+	EvidenceCountry       *string `json:"evidenceCountry,omitempty"`
+	PaymentMethodId       *string `json:"paymentMethodId,omitempty"`
+}
+
 // MetricsCredentialServiceRotateMetricsWriteCredentialBody defines model for MetricsCredentialServiceRotateMetricsWriteCredentialBody.
 type MetricsCredentialServiceRotateMetricsWriteCredentialBody = map[string]interface{}
+
+// RegisteredDomainServiceGetDomainAuthCodeBody defines model for RegisteredDomainServiceGetDomainAuthCodeBody.
+type RegisteredDomainServiceGetDomainAuthCodeBody struct {
+	ReauthToken *string `json:"reauthToken,omitempty"`
+}
+
+// RegisteredDomainServiceRenewDomainBody defines model for RegisteredDomainServiceRenewDomainBody.
+type RegisteredDomainServiceRenewDomainBody struct {
+	IdempotencyKey *string `json:"idempotencyKey,omitempty"`
+	Years          *int32  `json:"years,omitempty"`
+}
+
+// RegisteredDomainServiceSetDomainAutoRenewBody defines model for RegisteredDomainServiceSetDomainAutoRenewBody.
+type RegisteredDomainServiceSetDomainAutoRenewBody struct {
+	AutoRenew             *bool   `json:"autoRenew,omitempty"`
+	MitConsent            *bool   `json:"mitConsent,omitempty"`
+	PaymentMethodId       *string `json:"paymentMethodId,omitempty"`
+	WhoisPrivacyAutoRenew *bool   `json:"whoisPrivacyAutoRenew,omitempty"`
+}
+
+// RegisteredDomainServiceSetDomainDnssecBody defines model for RegisteredDomainServiceSetDomainDnssecBody.
+type RegisteredDomainServiceSetDomainDnssecBody struct {
+	Dnskeys   *[]V1DomainDnskeyRecord `json:"dnskeys,omitempty"`
+	DsRecords *[]V1DomainDsRecord     `json:"dsRecords,omitempty"`
+	Mode      *V1DomainDnssecMode     `json:"mode,omitempty"`
+}
+
+// RegisteredDomainServiceSetDomainNameserversBody defines model for RegisteredDomainServiceSetDomainNameserversBody.
+type RegisteredDomainServiceSetDomainNameserversBody struct {
+	Nameservers *[]string       `json:"nameservers,omitempty"`
+	NsMode      *V1DomainNsMode `json:"nsMode,omitempty"`
+}
+
+// RegisteredDomainServiceSetDomainTransferLockBody defines model for RegisteredDomainServiceSetDomainTransferLockBody.
+type RegisteredDomainServiceSetDomainTransferLockBody struct {
+	Locked      *bool   `json:"locked,omitempty"`
+	ReauthToken *string `json:"reauthToken,omitempty"`
+}
 
 // ServiceAccountServiceGenerateTokenBody defines model for ServiceAccountServiceGenerateTokenBody.
 type ServiceAccountServiceGenerateTokenBody struct {
@@ -232,6 +890,34 @@ type V1Agent struct {
 // V1AgentGatewayRegion defines model for v1AgentGatewayRegion.
 type V1AgentGatewayRegion string
 
+// V1CheckDomainsRequest defines model for v1CheckDomainsRequest.
+type V1CheckDomainsRequest struct {
+	Names *[]string `json:"names,omitempty"`
+}
+
+// V1CheckDomainsResponse defines model for v1CheckDomainsResponse.
+type V1CheckDomainsResponse struct {
+	Results *[]V1DomainSearchResult `json:"results,omitempty"`
+}
+
+// V1CheckTransferRequest defines model for v1CheckTransferRequest.
+type V1CheckTransferRequest struct {
+	Names *[]string `json:"names,omitempty"`
+}
+
+// V1CheckTransferResponse defines model for v1CheckTransferResponse.
+type V1CheckTransferResponse struct {
+	Results *[]V1TransferCheckResult `json:"results,omitempty"`
+}
+
+// V1CheckoutDomainOrderResponse defines model for v1CheckoutDomainOrderResponse.
+type V1CheckoutDomainOrderResponse struct {
+	Order           *V1DomainOrder      `json:"order,omitempty"`
+	PaymentIntentId *string             `json:"paymentIntentId,omitempty"`
+	RequiresAction  *bool               `json:"requiresAction,omitempty"`
+	State           *V1DomainOrderState `json:"state,omitempty"`
+}
+
 // V1ComponentVersion defines model for v1ComponentVersion.
 type V1ComponentVersion struct {
 	ChecksumSha256 *string `json:"checksumSha256,omitempty"`
@@ -248,6 +934,15 @@ type V1CreateAgentRequest struct {
 	GatewayRegion    *V1AgentGatewayRegion `json:"gatewayRegion,omitempty"`
 	HypervisorDriver *V1PlatformDriver     `json:"hypervisorDriver,omitempty"`
 	Name             *string               `json:"name,omitempty"`
+}
+
+// V1CreateDomainOrderRequest defines model for v1CreateDomainOrderRequest.
+type V1CreateDomainOrderRequest struct {
+	ContactId      *string                   `json:"contactId,omitempty"`
+	IdempotencyKey *string                   `json:"idempotencyKey,omitempty"`
+	Items          *[]V1DomainOrderItemInput `json:"items,omitempty"`
+	Nameservers    *[]string                 `json:"nameservers,omitempty"`
+	NsMode         *V1DomainNsMode           `json:"nsMode,omitempty"`
 }
 
 // V1CreateMetricsWriteCredentialRequest defines model for v1CreateMetricsWriteCredentialRequest.
@@ -270,6 +965,299 @@ type V1CreateServiceAccountRequest struct {
 	Name        *string   `json:"name,omitempty"`
 }
 
+// V1DomainAvailability defines model for v1DomainAvailability.
+type V1DomainAvailability string
+
+// V1DomainContact defines model for v1DomainContact.
+type V1DomainContact struct {
+	City            *string                 `json:"city,omitempty"`
+	ConsentPublish  *bool                   `json:"consentPublish,omitempty"`
+	Country         *string                 `json:"country,omitempty"`
+	DomainCount     *int32                  `json:"domainCount,omitempty"`
+	Email           *string                 `json:"email,omitempty"`
+	EmailVerified   *bool                   `json:"emailVerified,omitempty"`
+	EmailVerifiedAt *time.Time              `json:"emailVerifiedAt,omitempty"`
+	ExtensionData   *map[string]interface{} `json:"extensionData,omitempty"`
+	Fax             *string                 `json:"fax,omitempty"`
+	FirstName       *string                 `json:"firstName,omitempty"`
+	Id              *string                 `json:"id,omitempty"`
+	IsDefault       *bool                   `json:"isDefault,omitempty"`
+	Kind            *V1DomainContactKind    `json:"kind,omitempty"`
+	Label           *string                 `json:"label,omitempty"`
+	LastName        *string                 `json:"lastName,omitempty"`
+	Organization    *string                 `json:"organization,omitempty"`
+	OrganizationId  *string                 `json:"organizationId,omitempty"`
+	Phone           *string                 `json:"phone,omitempty"`
+	PhoneExt        *string                 `json:"phoneExt,omitempty"`
+	PostalCode      *string                 `json:"postalCode,omitempty"`
+	State           *string                 `json:"state,omitempty"`
+	Street          *string                 `json:"street,omitempty"`
+	Street2         *string                 `json:"street2,omitempty"`
+	Timestamps      *V1Timestamps           `json:"timestamps,omitempty"`
+	VatId           *string                 `json:"vatId,omitempty"`
+}
+
+// V1DomainContactKind defines model for v1DomainContactKind.
+type V1DomainContactKind string
+
+// V1DomainDnskeyRecord defines model for v1DomainDnskeyRecord.
+type V1DomainDnskeyRecord struct {
+	Algorithm *int64  `json:"algorithm,omitempty"`
+	Flags     *int64  `json:"flags,omitempty"`
+	Protocol  *int64  `json:"protocol,omitempty"`
+	PublicKey *string `json:"publicKey,omitempty"`
+}
+
+// V1DomainDnssec defines model for v1DomainDnssec.
+type V1DomainDnssec struct {
+	Allowed         *bool                   `json:"allowed,omitempty"`
+	Dnskeys         *[]V1DomainDnskeyRecord `json:"dnskeys,omitempty"`
+	DsAtParent      *bool                   `json:"dsAtParent,omitempty"`
+	DsDataSupported *bool                   `json:"dsDataSupported,omitempty"`
+	DsRecords       *[]V1DomainDsRecord     `json:"dsRecords,omitempty"`
+	Mode            *V1DomainDnssecMode     `json:"mode,omitempty"`
+	SafeToDisableAt *time.Time              `json:"safeToDisableAt,omitempty"`
+	Status          *V1DomainDnssecStatus   `json:"status,omitempty"`
+}
+
+// V1DomainDnssecMode defines model for v1DomainDnssecMode.
+type V1DomainDnssecMode string
+
+// V1DomainDnssecStatus defines model for v1DomainDnssecStatus.
+type V1DomainDnssecStatus string
+
+// V1DomainDsRecord defines model for v1DomainDsRecord.
+type V1DomainDsRecord struct {
+	Algorithm  *int64  `json:"algorithm,omitempty"`
+	Digest     *string `json:"digest,omitempty"`
+	DigestType *int64  `json:"digestType,omitempty"`
+	KeyTag     *int64  `json:"keyTag,omitempty"`
+}
+
+// V1DomainHold defines model for v1DomainHold.
+type V1DomainHold string
+
+// V1DomainNsMode defines model for v1DomainNsMode.
+type V1DomainNsMode string
+
+// V1DomainOrder defines model for v1DomainOrder.
+type V1DomainOrder struct {
+	CompletedAt     *time.Time           `json:"completedAt,omitempty"`
+	Currency        *string              `json:"currency,omitempty"`
+	FailureCode     *string              `json:"failureCode,omitempty"`
+	FailureMessage  *string              `json:"failureMessage,omitempty"`
+	Id              *string              `json:"id,omitempty"`
+	IdempotencyKey  *string              `json:"idempotencyKey,omitempty"`
+	Items           *[]V1DomainOrderItem `json:"items,omitempty"`
+	MitConsent      *bool                `json:"mitConsent,omitempty"`
+	OrganizationId  *string              `json:"organizationId,omitempty"`
+	PaymentMethodId *string              `json:"paymentMethodId,omitempty"`
+	QuoteExpiresAt  *time.Time           `json:"quoteExpiresAt,omitempty"`
+	State           *V1DomainOrderState  `json:"state,omitempty"`
+	Subtotal        *string              `json:"subtotal,omitempty"`
+	TaxAmount       *string              `json:"taxAmount,omitempty"`
+	TermsAcceptedAt *time.Time           `json:"termsAcceptedAt,omitempty"`
+	TermsVersion    *string              `json:"termsVersion,omitempty"`
+	Timestamps      *V1Timestamps        `json:"timestamps,omitempty"`
+	Total           *string              `json:"total,omitempty"`
+}
+
+// V1DomainOrderItem defines model for v1DomainOrderItem.
+type V1DomainOrderItem struct {
+	AutoRenew                     *bool                    `json:"autoRenew,omitempty"`
+	Availability                  *V1DomainAvailability    `json:"availability,omitempty"`
+	ContactId                     *string                  `json:"contactId,omitempty"`
+	Currency                      *string                  `json:"currency,omitempty"`
+	Dnssec                        *bool                    `json:"dnssec,omitempty"`
+	DnssecAllowed                 *bool                    `json:"dnssecAllowed,omitempty"`
+	DnssecPublished               *bool                    `json:"dnssecPublished,omitempty"`
+	DomainName                    *string                  `json:"domainName,omitempty"`
+	ExtensionData                 *map[string]interface{}  `json:"extensionData,omitempty"`
+	FailureCode                   *string                  `json:"failureCode,omitempty"`
+	FailureMessage                *string                  `json:"failureMessage,omitempty"`
+	HasAuthCode                   *bool                    `json:"hasAuthCode,omitempty"`
+	Id                            *string                  `json:"id,omitempty"`
+	ImportNameserversFromRegistry *bool                    `json:"importNameserversFromRegistry,omitempty"`
+	Kind                          *V1DomainOrderItemKind   `json:"kind,omitempty"`
+	LineTotal                     *string                  `json:"lineTotal,omitempty"`
+	MaxYears                      *int32                   `json:"maxYears,omitempty"`
+	MinYears                      *int32                   `json:"minYears,omitempty"`
+	Nameservers                   *[]string                `json:"nameservers,omitempty"`
+	NsMode                        *V1DomainNsMode          `json:"nsMode,omitempty"`
+	PrivacyAllowed                *bool                    `json:"privacyAllowed,omitempty"`
+	PrivacyPrice                  *string                  `json:"privacyPrice,omitempty"`
+	RegisteredDomainId            *string                  `json:"registeredDomainId,omitempty"`
+	RenewalPrice                  *string                  `json:"renewalPrice,omitempty"`
+	RequiresExtensionData         *bool                    `json:"requiresExtensionData,omitempty"`
+	SellPrice                     *string                  `json:"sellPrice,omitempty"`
+	Stage                         *V1DomainOrderItemStage  `json:"stage,omitempty"`
+	StarterRecords                *[]V1DomainStarterRecord `json:"starterRecords,omitempty"`
+	State                         *V1DomainOrderItemState  `json:"state,omitempty"`
+	TaxAmount                     *string                  `json:"taxAmount,omitempty"`
+	Tld                           *string                  `json:"tld,omitempty"`
+	UnavailableReason             *string                  `json:"unavailableReason,omitempty"`
+	WhoisPrivacy                  *bool                    `json:"whoisPrivacy,omitempty"`
+	Years                         *int32                   `json:"years,omitempty"`
+	ZoneCreated                   *bool                    `json:"zoneCreated,omitempty"`
+}
+
+// V1DomainOrderItemInput defines model for v1DomainOrderItemInput.
+type V1DomainOrderItemInput struct {
+	AuthCode                      *string                  `json:"authCode,omitempty"`
+	AutoRenew                     *bool                    `json:"autoRenew,omitempty"`
+	ContactId                     *string                  `json:"contactId,omitempty"`
+	Dnssec                        *bool                    `json:"dnssec,omitempty"`
+	DomainName                    *string                  `json:"domainName,omitempty"`
+	ExtensionData                 *map[string]interface{}  `json:"extensionData,omitempty"`
+	ImportNameserversFromRegistry *bool                    `json:"importNameserversFromRegistry,omitempty"`
+	Kind                          *V1DomainOrderItemKind   `json:"kind,omitempty"`
+	Nameservers                   *[]string                `json:"nameservers,omitempty"`
+	NsMode                        *V1DomainNsMode          `json:"nsMode,omitempty"`
+	StarterRecords                *[]V1DomainStarterRecord `json:"starterRecords,omitempty"`
+	WhoisPrivacy                  *bool                    `json:"whoisPrivacy,omitempty"`
+	Years                         *int32                   `json:"years,omitempty"`
+}
+
+// V1DomainOrderItemKind defines model for v1DomainOrderItemKind.
+type V1DomainOrderItemKind string
+
+// V1DomainOrderItemStage defines model for v1DomainOrderItemStage.
+type V1DomainOrderItemStage string
+
+// V1DomainOrderItemState defines model for v1DomainOrderItemState.
+type V1DomainOrderItemState string
+
+// V1DomainOrderQuote defines model for v1DomainOrderQuote.
+type V1DomainOrderQuote struct {
+	BillingCountryConfirmationRequired *bool                     `json:"billingCountryConfirmationRequired,omitempty"`
+	Currency                           *string                   `json:"currency,omitempty"`
+	Lines                              *[]V1DomainOrderQuoteLine `json:"lines,omitempty"`
+	MitConsentRequired                 *bool                     `json:"mitConsentRequired,omitempty"`
+	MitConsentText                     *string                   `json:"mitConsentText,omitempty"`
+	OrderId                            *string                   `json:"orderId,omitempty"`
+	QuoteExpiresAt                     *time.Time                `json:"quoteExpiresAt,omitempty"`
+	State                              *V1DomainOrderState       `json:"state,omitempty"`
+	Subtotal                           *string                   `json:"subtotal,omitempty"`
+	TaxAmount                          *string                   `json:"taxAmount,omitempty"`
+	TaxBreakdown                       *[]V1DomainTaxLine        `json:"taxBreakdown,omitempty"`
+	TaxRequiresAddress                 *bool                     `json:"taxRequiresAddress,omitempty"`
+	TermsUrl                           *string                   `json:"termsUrl,omitempty"`
+	TermsVersion                       *string                   `json:"termsVersion,omitempty"`
+	Total                              *string                   `json:"total,omitempty"`
+}
+
+// V1DomainOrderQuoteLine defines model for v1DomainOrderQuoteLine.
+type V1DomainOrderQuoteLine struct {
+	Available         *bool                  `json:"available,omitempty"`
+	Description       *string                `json:"description,omitempty"`
+	DomainName        *string                `json:"domainName,omitempty"`
+	ItemId            *string                `json:"itemId,omitempty"`
+	Kind              *V1DomainOrderItemKind `json:"kind,omitempty"`
+	PriceChanged      *bool                  `json:"priceChanged,omitempty"`
+	PrivacyPrice      *string                `json:"privacyPrice,omitempty"`
+	RenewalPrice      *string                `json:"renewalPrice,omitempty"`
+	SellPrice         *string                `json:"sellPrice,omitempty"`
+	Subtotal          *string                `json:"subtotal,omitempty"`
+	TaxAmount         *string                `json:"taxAmount,omitempty"`
+	Total             *string                `json:"total,omitempty"`
+	UnavailableReason *string                `json:"unavailableReason,omitempty"`
+	Years             *int32                 `json:"years,omitempty"`
+}
+
+// V1DomainOrderState defines model for v1DomainOrderState.
+type V1DomainOrderState string
+
+// V1DomainRenewalInfo defines model for v1DomainRenewalInfo.
+type V1DomainRenewalInfo struct {
+	Currency       *string    `json:"currency,omitempty"`
+	MaxExtendYears *int32     `json:"maxExtendYears,omitempty"`
+	NextAttemptAt  *time.Time `json:"nextAttemptAt,omitempty"`
+	PrivacyPrice   *string    `json:"privacyPrice,omitempty"`
+	RenewalPrice   *string    `json:"renewalPrice,omitempty"`
+	RestorePrice   *string    `json:"restorePrice,omitempty"`
+}
+
+// V1DomainSearchResult defines model for v1DomainSearchResult.
+type V1DomainSearchResult struct {
+	Availability          *V1DomainAvailability `json:"availability,omitempty"`
+	Category              *V1TldCategory        `json:"category,omitempty"`
+	Currency              *string               `json:"currency,omitempty"`
+	DnssecAllowed         *bool                 `json:"dnssecAllowed,omitempty"`
+	Eligibility           *V1TldEligibility     `json:"eligibility,omitempty"`
+	EligibilityNote       *string               `json:"eligibilityNote,omitempty"`
+	EligibleCountries     *[]string             `json:"eligibleCountries,omitempty"`
+	ExactMatch            *bool                 `json:"exactMatch,omitempty"`
+	Featured              *bool                 `json:"featured,omitempty"`
+	FirstYearPrice        *string               `json:"firstYearPrice,omitempty"`
+	IsPromotion           *bool                 `json:"isPromotion,omitempty"`
+	MaxYears              *int32                `json:"maxYears,omitempty"`
+	MinYears              *int32                `json:"minYears,omitempty"`
+	Name                  *string               `json:"name,omitempty"`
+	OwnedByCaller         *bool                 `json:"ownedByCaller,omitempty"`
+	PriceGapWarning       *bool                 `json:"priceGapWarning,omitempty"`
+	PrivacyAllowed        *bool                 `json:"privacyAllowed,omitempty"`
+	PrivacyPrice          *string               `json:"privacyPrice,omitempty"`
+	Reason                *string               `json:"reason,omitempty"`
+	RenewalPrice          *string               `json:"renewalPrice,omitempty"`
+	RequiresExtensionData *bool                 `json:"requiresExtensionData,omitempty"`
+	RiskNote              *string               `json:"riskNote,omitempty"`
+	RiskTier              *V1TldRiskTier        `json:"riskTier,omitempty"`
+	Suggestion            *bool                 `json:"suggestion,omitempty"`
+	Tld                   *string               `json:"tld,omitempty"`
+	TransferPrice         *string               `json:"transferPrice,omitempty"`
+}
+
+// V1DomainStarterRecord defines model for v1DomainStarterRecord.
+type V1DomainStarterRecord struct {
+	Name             *string `json:"name,omitempty"`
+	Type             *string `json:"type,omitempty"`
+	Value            *string `json:"value,omitempty"`
+	VirtualMachineId *string `json:"virtualMachineId,omitempty"`
+}
+
+// V1DomainTaxLine defines model for v1DomainTaxLine.
+type V1DomainTaxLine struct {
+	Amount           *string `json:"amount,omitempty"`
+	Jurisdiction     *string `json:"jurisdiction,omitempty"`
+	RatePercent      *string `json:"ratePercent,omitempty"`
+	ReverseCharge    *bool   `json:"reverseCharge,omitempty"`
+	TaxType          *string `json:"taxType,omitempty"`
+	TaxabilityReason *string `json:"taxabilityReason,omitempty"`
+}
+
+// V1DomainTransferIn defines model for v1DomainTransferIn.
+type V1DomainTransferIn struct {
+	FailureReason *string                  `json:"failureReason,omitempty"`
+	OrderId       *string                  `json:"orderId,omitempty"`
+	OrderItemId   *string                  `json:"orderItemId,omitempty"`
+	StartedAt     *time.Time               `json:"startedAt,omitempty"`
+	State         *V1DomainTransferInState `json:"state,omitempty"`
+}
+
+// V1DomainTransferInState defines model for v1DomainTransferInState.
+type V1DomainTransferInState string
+
+// V1DomainTransferOut defines model for v1DomainTransferOut.
+type V1DomainTransferOut struct {
+	CompletesAt      *time.Time                `json:"completesAt,omitempty"`
+	GainingRegistrar *string                   `json:"gainingRegistrar,omitempty"`
+	State            *V1DomainTransferOutState `json:"state,omitempty"`
+}
+
+// V1DomainTransferOutState defines model for v1DomainTransferOutState.
+type V1DomainTransferOutState string
+
+// V1DomainVerification defines model for v1DomainVerification.
+type V1DomainVerification struct {
+	Deadline   *time.Time                  `json:"deadline,omitempty"`
+	Email      *string                     `json:"email,omitempty"`
+	LastSentAt *time.Time                  `json:"lastSentAt,omitempty"`
+	Status     *V1DomainVerificationStatus `json:"status,omitempty"`
+}
+
+// V1DomainVerificationStatus defines model for v1DomainVerificationStatus.
+type V1DomainVerificationStatus string
+
 // V1GeneratePeeringConfigResponse defines model for v1GeneratePeeringConfigResponse.
 type V1GeneratePeeringConfigResponse struct {
 	Config *string `json:"config,omitempty"`
@@ -289,6 +1277,12 @@ type V1GetAgentResponse struct {
 	Agent *V1Agent `json:"agent,omitempty"`
 }
 
+// V1GetDomainAuthCodeResponse defines model for v1GetDomainAuthCodeResponse.
+type V1GetDomainAuthCodeResponse struct {
+	AuthCode  *string    `json:"authCode,omitempty"`
+	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
+}
+
 // V1GetOrganizationResponse defines model for v1GetOrganizationResponse.
 type V1GetOrganizationResponse struct {
 	Organization *V1Organization `json:"organization,omitempty"`
@@ -303,6 +1297,14 @@ type V1ListAgentsResponse struct {
 	TotalCount *int32                `json:"totalCount,omitempty"`
 }
 
+// V1ListDomainContactsResponse defines model for v1ListDomainContactsResponse.
+type V1ListDomainContactsResponse struct {
+	Contacts   *[]V1DomainContact `json:"contacts,omitempty"`
+	Page       *int32             `json:"page,omitempty"`
+	PageSize   *int32             `json:"pageSize,omitempty"`
+	TotalCount *int32             `json:"totalCount,omitempty"`
+}
+
 // V1ListMetricsWriteCredentialsResponse defines model for v1ListMetricsWriteCredentialsResponse.
 type V1ListMetricsWriteCredentialsResponse struct {
 	Credentials *[]V1MetricsWriteCredential `json:"credentials,omitempty"`
@@ -313,6 +1315,14 @@ type V1ListMetricsWriteCredentialsResponse struct {
 type V1ListOrganizationsResponse struct {
 	Organizations *[]V1Organization `json:"organizations,omitempty"`
 	TotalCount    *int32            `json:"totalCount,omitempty"`
+}
+
+// V1ListRegisteredDomainsResponse defines model for v1ListRegisteredDomainsResponse.
+type V1ListRegisteredDomainsResponse struct {
+	Domains    *[]V1RegisteredDomain `json:"domains,omitempty"`
+	Page       *int32                `json:"page,omitempty"`
+	PageSize   *int32                `json:"pageSize,omitempty"`
+	TotalCount *int32                `json:"totalCount,omitempty"`
 }
 
 // V1ListServiceAccountTokensResponse defines model for v1ListServiceAccountTokensResponse.
@@ -384,10 +1394,77 @@ type V1PlatformVersions struct {
 	SchemaVersion *string               `json:"schemaVersion,omitempty"`
 }
 
+// V1RegisteredDomain defines model for v1RegisteredDomain.
+type V1RegisteredDomain struct {
+	AutoRenew             *bool                    `json:"autoRenew,omitempty"`
+	DnsZoneId             *string                  `json:"dnsZoneId,omitempty"`
+	Dnssec                *V1DomainDnssec          `json:"dnssec,omitempty"`
+	ExpiresAt             *time.Time               `json:"expiresAt,omitempty"`
+	Holds                 *[]V1DomainHold          `json:"holds,omitempty"`
+	Id                    *string                  `json:"id,omitempty"`
+	LastSyncedAt          *time.Time               `json:"lastSyncedAt,omitempty"`
+	Name                  *string                  `json:"name,omitempty"`
+	Nameservers           *[]string                `json:"nameservers,omitempty"`
+	NsMode                *V1DomainNsMode          `json:"nsMode,omitempty"`
+	OperationPending      *bool                    `json:"operationPending,omitempty"`
+	OrganizationId        *string                  `json:"organizationId,omitempty"`
+	PrivacyAllowed        *bool                    `json:"privacyAllowed,omitempty"`
+	RegisteredAt          *time.Time               `json:"registeredAt,omitempty"`
+	Registrant            *V1DomainContact         `json:"registrant,omitempty"`
+	RegistrantChange      *V1RegistrantChange      `json:"registrantChange,omitempty"`
+	RegistrantContactId   *string                  `json:"registrantContactId,omitempty"`
+	RegistrantDisplayName *string                  `json:"registrantDisplayName,omitempty"`
+	RegistrarName         *string                  `json:"registrarName,omitempty"`
+	RenewBy               *time.Time               `json:"renewBy,omitempty"`
+	Renewal               *V1DomainRenewalInfo     `json:"renewal,omitempty"`
+	State                 *V1RegisteredDomainState `json:"state,omitempty"`
+	TechContact           *V1DomainContact         `json:"techContact,omitempty"`
+	Timestamps            *V1Timestamps            `json:"timestamps,omitempty"`
+	Tld                   *string                  `json:"tld,omitempty"`
+	TransferIn            *V1DomainTransferIn      `json:"transferIn,omitempty"`
+	TransferLock          *bool                    `json:"transferLock,omitempty"`
+	TransferLockUntil     *time.Time               `json:"transferLockUntil,omitempty"`
+	TransferOut           *V1DomainTransferOut     `json:"transferOut,omitempty"`
+	Verification          *V1DomainVerification    `json:"verification,omitempty"`
+	WhoisPrivacy          *bool                    `json:"whoisPrivacy,omitempty"`
+	WhoisPrivacyAutoRenew *bool                    `json:"whoisPrivacyAutoRenew,omitempty"`
+	WhoisPrivacyPaidUntil *time.Time               `json:"whoisPrivacyPaidUntil,omitempty"`
+}
+
+// V1RegisteredDomainState defines model for v1RegisteredDomainState.
+type V1RegisteredDomainState string
+
+// V1RegistrantChange defines model for v1RegistrantChange.
+type V1RegistrantChange struct {
+	ExpiresAt    *time.Time               `json:"expiresAt,omitempty"`
+	NewContactId *string                  `json:"newContactId,omitempty"`
+	State        *V1RegistrantChangeState `json:"state,omitempty"`
+}
+
+// V1RegistrantChangeState defines model for v1RegistrantChangeState.
+type V1RegistrantChangeState string
+
 // V1ReplaceRoleForServiceAccountRequest defines model for v1ReplaceRoleForServiceAccountRequest.
 type V1ReplaceRoleForServiceAccountRequest struct {
 	RoleId           *string `json:"roleId,omitempty"`
 	ServiceAccountId *string `json:"serviceAccountId,omitempty"`
+}
+
+// V1SearchDomainsRequest defines model for v1SearchDomainsRequest.
+type V1SearchDomainsRequest struct {
+	Category           *V1TldCategory `json:"category,omitempty"`
+	ExactOnly          *bool          `json:"exactOnly,omitempty"`
+	IncludeSuggestions *bool          `json:"includeSuggestions,omitempty"`
+	Query              *string        `json:"query,omitempty"`
+	Tlds               *[]string      `json:"tlds,omitempty"`
+	TurnstileToken     *string        `json:"turnstileToken,omitempty"`
+}
+
+// V1SearchDomainsResponse defines model for v1SearchDomainsResponse.
+type V1SearchDomainsResponse struct {
+	NormalizedLabel *string                 `json:"normalizedLabel,omitempty"`
+	Query           *string                 `json:"query,omitempty"`
+	Results         *[]V1DomainSearchResult `json:"results,omitempty"`
 }
 
 // V1ServiceAccountResponse defines model for v1ServiceAccountResponse.
@@ -433,6 +1510,31 @@ type V1Timestamps struct {
 	UpdateTime *time.Time `json:"updateTime,omitempty"`
 }
 
+// V1TldCategory defines model for v1TldCategory.
+type V1TldCategory string
+
+// V1TldEligibility defines model for v1TldEligibility.
+type V1TldEligibility string
+
+// V1TldRiskTier defines model for v1TldRiskTier.
+type V1TldRiskTier string
+
+// V1TransferCheckResult defines model for v1TransferCheckResult.
+type V1TransferCheckResult struct {
+	AuthCodeRequired    *bool             `json:"authCodeRequired,omitempty"`
+	Currency            *string           `json:"currency,omitempty"`
+	CurrentNameservers  *[]string         `json:"currentNameservers,omitempty"`
+	Eligibility         *V1TldEligibility `json:"eligibility,omitempty"`
+	EligibilityNote     *string           `json:"eligibilityNote,omitempty"`
+	EligibleCountries   *[]string         `json:"eligibleCountries,omitempty"`
+	IncludesRenewalYear *bool             `json:"includesRenewalYear,omitempty"`
+	Name                *string           `json:"name,omitempty"`
+	Reason              *string           `json:"reason,omitempty"`
+	TransferPrice       *string           `json:"transferPrice,omitempty"`
+	Transferable        *bool             `json:"transferable,omitempty"`
+	Warnings            *[]string         `json:"warnings,omitempty"`
+}
+
 // V1UpdateAgentResponse defines model for v1UpdateAgentResponse.
 type V1UpdateAgentResponse struct {
 	Agent *V1Agent `json:"agent,omitempty"`
@@ -474,6 +1576,26 @@ type OrganizationServiceListOrganizationsParams struct {
 	PageSize *int32 `form:"pageSize,omitempty" json:"pageSize,omitempty"`
 }
 
+// DomainContactServiceListDomainContactsParams defines parameters for DomainContactServiceListDomainContacts.
+type DomainContactServiceListDomainContactsParams struct {
+	Page     *int32  `form:"page,omitempty" json:"page,omitempty"`
+	PageSize *int32  `form:"pageSize,omitempty" json:"pageSize,omitempty"`
+	Search   *string `form:"search,omitempty" json:"search,omitempty"`
+}
+
+// RegisteredDomainServiceListRegisteredDomainsParams defines parameters for RegisteredDomainServiceListRegisteredDomains.
+type RegisteredDomainServiceListRegisteredDomainsParams struct {
+	Page           *int32                                                      `form:"page,omitempty" json:"page,omitempty"`
+	PageSize       *int32                                                      `form:"pageSize,omitempty" json:"pageSize,omitempty"`
+	States         *[]RegisteredDomainServiceListRegisteredDomainsParamsStates `form:"states,omitempty" json:"states,omitempty"`
+	Search         *string                                                     `form:"search,omitempty" json:"search,omitempty"`
+	ExpiringSoon   *bool                                                       `form:"expiringSoon,omitempty" json:"expiringSoon,omitempty"`
+	NeedsAttention *bool                                                       `form:"needsAttention,omitempty" json:"needsAttention,omitempty"`
+}
+
+// RegisteredDomainServiceListRegisteredDomainsParamsStates defines parameters for RegisteredDomainServiceListRegisteredDomains.
+type RegisteredDomainServiceListRegisteredDomainsParamsStates string
+
 // ServiceAccountServiceListServiceAccountsParams defines parameters for ServiceAccountServiceListServiceAccounts.
 type ServiceAccountServiceListServiceAccountsParams struct {
 	IncludeInactive *bool  `form:"includeInactive,omitempty" json:"includeInactive,omitempty"`
@@ -508,6 +1630,42 @@ type MetricsCredentialServiceCreateMetricsWriteCredentialJSONRequestBody = V1Cre
 
 // MetricsCredentialServiceRotateMetricsWriteCredentialJSONRequestBody defines body for MetricsCredentialServiceRotateMetricsWriteCredential for application/json ContentType.
 type MetricsCredentialServiceRotateMetricsWriteCredentialJSONRequestBody = MetricsCredentialServiceRotateMetricsWriteCredentialBody
+
+// DomainSearchServiceCheckDomainsJSONRequestBody defines body for DomainSearchServiceCheckDomains for application/json ContentType.
+type DomainSearchServiceCheckDomainsJSONRequestBody = V1CheckDomainsRequest
+
+// RegisteredDomainServiceGetDomainAuthCodeJSONRequestBody defines body for RegisteredDomainServiceGetDomainAuthCode for application/json ContentType.
+type RegisteredDomainServiceGetDomainAuthCodeJSONRequestBody = RegisteredDomainServiceGetDomainAuthCodeBody
+
+// RegisteredDomainServiceSetDomainAutoRenewJSONRequestBody defines body for RegisteredDomainServiceSetDomainAutoRenew for application/json ContentType.
+type RegisteredDomainServiceSetDomainAutoRenewJSONRequestBody = RegisteredDomainServiceSetDomainAutoRenewBody
+
+// RegisteredDomainServiceSetDomainDnssecJSONRequestBody defines body for RegisteredDomainServiceSetDomainDnssec for application/json ContentType.
+type RegisteredDomainServiceSetDomainDnssecJSONRequestBody = RegisteredDomainServiceSetDomainDnssecBody
+
+// RegisteredDomainServiceSetDomainTransferLockJSONRequestBody defines body for RegisteredDomainServiceSetDomainTransferLock for application/json ContentType.
+type RegisteredDomainServiceSetDomainTransferLockJSONRequestBody = RegisteredDomainServiceSetDomainTransferLockBody
+
+// RegisteredDomainServiceSetDomainNameserversJSONRequestBody defines body for RegisteredDomainServiceSetDomainNameservers for application/json ContentType.
+type RegisteredDomainServiceSetDomainNameserversJSONRequestBody = RegisteredDomainServiceSetDomainNameserversBody
+
+// RegisteredDomainServiceRenewDomainJSONRequestBody defines body for RegisteredDomainServiceRenewDomain for application/json ContentType.
+type RegisteredDomainServiceRenewDomainJSONRequestBody = RegisteredDomainServiceRenewDomainBody
+
+// DomainOrderServiceCreateDomainOrderJSONRequestBody defines body for DomainOrderServiceCreateDomainOrder for application/json ContentType.
+type DomainOrderServiceCreateDomainOrderJSONRequestBody = V1CreateDomainOrderRequest
+
+// DomainOrderServiceCheckoutDomainOrderJSONRequestBody defines body for DomainOrderServiceCheckoutDomainOrder for application/json ContentType.
+type DomainOrderServiceCheckoutDomainOrderJSONRequestBody = DomainOrderServiceCheckoutDomainOrderBody
+
+// DomainOrderServicePriceDomainOrderJSONRequestBody defines body for DomainOrderServicePriceDomainOrder for application/json ContentType.
+type DomainOrderServicePriceDomainOrderJSONRequestBody = DomainOrderServicePriceDomainOrderBody
+
+// DomainSearchServiceSearchDomainsJSONRequestBody defines body for DomainSearchServiceSearchDomains for application/json ContentType.
+type DomainSearchServiceSearchDomainsJSONRequestBody = V1SearchDomainsRequest
+
+// DomainSearchServiceCheckTransferJSONRequestBody defines body for DomainSearchServiceCheckTransfer for application/json ContentType.
+type DomainSearchServiceCheckTransferJSONRequestBody = V1CheckTransferRequest
 
 // RoleServiceReplaceRoleForServiceAccountJSONRequestBody defines body for RoleServiceReplaceRoleForServiceAccount for application/json ContentType.
 type RoleServiceReplaceRoleForServiceAccountJSONRequestBody = V1ReplaceRoleForServiceAccountRequest
