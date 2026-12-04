@@ -368,7 +368,11 @@ func printQuote(w io.Writer, q *generated.V1DomainOrderQuote) {
 
 func printOrderResult(e *domainEnv, o *generated.V1DomainOrder) error {
 	if e.json {
-		return writeJSONTo(e.out, o)
+		// The order carries the card id the quote selected. It is used to
+		// check out and is not part of the command output.
+		sanitized := *o
+		sanitized.PaymentMethodId = nil
+		return writeJSONTo(e.out, &sanitized)
 	}
 	outf(e.out, "Order %s: %s\n", deref(o.Id), stateLabel(string(deref(o.State)), "DOMAIN_ORDER_STATE_"))
 	tw := tabwriter.NewWriter(e.out, 0, 0, 2, ' ', 0)
