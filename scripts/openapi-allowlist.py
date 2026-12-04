@@ -16,14 +16,6 @@ import yaml
 
 HTTP_METHODS = {"get", "put", "post", "delete", "options", "head", "patch", "trace"}
 FREE_TEXT = {"description", "summary", "title", "example", "examples", "externalDocs"}
-# Response properties the CLI never reads. Dropping them keeps billing and
-# 3-D Secure internals out of the generated client; the CLI simply ignores
-# those JSON fields.
-DROP_PROPERTIES = {
-    "v1CheckoutDomainOrderResponse": {"clientSecret"},
-    "v1DomainOrder": {"invoiceId"},
-    "v1RegisteredDomain": {"adminContact", "renewalPaymentMethodId"},
-}
 # Maps whose keys are names chosen by the API author, not OpenAPI keywords.
 NAME_MAPS = {"properties", "schemas", "parameters", "requestBodies", "responses",
              "securitySchemes", "headers", "content", "paths", "mapping", "scopes"}
@@ -130,15 +122,6 @@ def main():
                 if f"#/components/{section}/{name}" in seen}
         if kept:
             components[section] = kept
-
-    for name, props in DROP_PROPERTIES.items():
-        schema = components.get("schemas", {}).get(name)
-        if schema is None:
-            continue
-        for prop in props:
-            schema.get("properties", {}).pop(prop, None)
-        if "required" in schema:
-            schema["required"] = [r for r in schema["required"] if r not in props]
 
     out = {"openapi": spec["openapi"], "info": spec["info"]}
     if "servers" in spec:
