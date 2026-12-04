@@ -137,6 +137,7 @@ func init() {
 	rootCmd.AddCommand(authCmd)
 	rootCmd.AddCommand(agentCmd)
 	rootCmd.AddCommand(clusterCmd)
+	rootCmd.AddCommand(domainCmd)
 	rootCmd.AddCommand(versionCmd)
 }
 
