@@ -7,11 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-
-- `nr domain` manages domain names: `search`, `check`, `list`, `get`, `order`, `register`, `transfer`, `renew`, `nameservers set`, `autorenew on|off`, `lock on|off`, `dnssec`, `auth-code` and `contacts list`. Purchases are card only, show the price with tax, need the terms version (`--accept-terms`) and, with auto-renew, consent to renewal charges (`--mit-consent`); `--yes` skips the prompts. A card that needs 3-D Secure gets a portal link instead. See [docs/DOMAINS.md](docs/DOMAINS.md).
-- API errors keep the `google.rpc.ErrorInfo` reason and metadata.
-
 ## [1.0.21] - 2026-11-29
 
 ### Added

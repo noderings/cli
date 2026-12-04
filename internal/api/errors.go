@@ -22,28 +22,6 @@ type APIError struct {
 	Message    string
 	Details    string
 	Code       string // gRPC error code (e.g., "NOT_FOUND", "ALREADY_EXISTS")
-	// Reason and Metadata come from the first google.rpc.ErrorInfo detail
-	// (e.g. REQUIRES_PORTAL_VERIFICATION with metadata portal_url).
-	Reason   string
-	Metadata map[string]string
-}
-
-// ErrorReason returns the google.rpc.ErrorInfo reason of an API error, or "".
-func ErrorReason(err error) string {
-	var apiErr *APIError
-	if errors.As(err, &apiErr) && apiErr != nil {
-		return apiErr.Reason
-	}
-	return ""
-}
-
-// ErrorMetadata returns one google.rpc.ErrorInfo metadata value of an API error, or "".
-func ErrorMetadata(err error, key string) string {
-	var apiErr *APIError
-	if errors.As(err, &apiErr) && apiErr != nil {
-		return apiErr.Metadata[key]
-	}
-	return ""
 }
 
 func (e *APIError) Error() string {
@@ -224,7 +202,6 @@ func fillAPIErrorFromObject(apiErr *APIError, obj map[string]json.RawMessage) {
 	if json.Unmarshal(raw, &details) != nil || len(details) == 0 {
 		return
 	}
-	applyErrorInfo(apiErr, details)
 	d := details[0]
 	if raw, ok := d["code"]; ok {
 		var s string
@@ -237,32 +214,6 @@ func fillAPIErrorFromObject(apiErr *APIError, obj map[string]json.RawMessage) {
 		if json.Unmarshal(raw, &s) == nil {
 			apiErr.Details = strings.TrimSpace(s)
 		}
-	}
-}
-
-// applyErrorInfo copies the reason and metadata of the first google.rpc.ErrorInfo detail.
-func applyErrorInfo(apiErr *APIError, details []map[string]json.RawMessage) {
-	for _, d := range details {
-		var typ string
-		if raw, ok := d["@type"]; !ok || json.Unmarshal(raw, &typ) != nil || !strings.HasSuffix(typ, "google.rpc.ErrorInfo") {
-			continue
-		}
-		var info struct {
-			Reason   string            `json:"reason"`
-			Metadata map[string]string `json:"metadata"`
-		}
-		if raw, ok := d["reason"]; ok {
-			_ = json.Unmarshal(raw, &info.Reason)
-		}
-		if raw, ok := d["metadata"]; ok {
-			_ = json.Unmarshal(raw, &info.Metadata)
-		}
-		if info.Reason == "" {
-			continue
-		}
-		apiErr.Reason = info.Reason
-		apiErr.Metadata = info.Metadata
-		return
 	}
 }
 

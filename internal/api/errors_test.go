@@ -160,23 +160,3 @@ func TestIsProviderReviewPendingWrapped(t *testing.T) {
 		t.Fatal("generic 403 must not be treated as marketplace review")
 	}
 }
-
-func TestParseErrorErrorInfo(t *testing.T) {
-	t.Parallel()
-
-	body := `{"code":9,"message":"This card needs verification.","details":[` +
-		`{"@type":"type.googleapis.com/google.rpc.DebugInfo","detail":"x"},` +
-		`{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"REQUIRES_PORTAL_VERIFICATION","domain":"api","metadata":{"portal_url":"https://noderings.com/domains/checkout/o1"}}]}`
-	resp := &http.Response{StatusCode: http.StatusBadRequest, Status: "400 Bad Request", Body: io.NopCloser(strings.NewReader(body))}
-	err := fmt.Errorf("checkout: %w", ParseError(resp))
-
-	if got := ErrorReason(err); got != "REQUIRES_PORTAL_VERIFICATION" {
-		t.Fatalf("ErrorReason = %q", got)
-	}
-	if got := ErrorMetadata(err, "portal_url"); got != "https://noderings.com/domains/checkout/o1" {
-		t.Fatalf("ErrorMetadata = %q", got)
-	}
-	if ErrorReason(fmt.Errorf("plain")) != "" || ErrorMetadata(nil, "x") != "" {
-		t.Fatal("non-API errors have no reason")
-	}
-}
