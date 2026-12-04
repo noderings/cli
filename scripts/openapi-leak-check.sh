@@ -67,36 +67,8 @@ scan() {
   done
 }
 
-# paymentMethodId is the registrar field the CLI sends (--card) and reads back
-# so checkout charges the card the quote was priced for. In the generated
-# client that word appears only as a property name: a YAML key with nothing
-# after the colon, or a Go struct field whose json tag repeats the name.
-# Those lines hold no card id. Any other hit — a value, an example, a comment,
-# renewalPaymentMethodId, payment_method — still fails this check.
-# The CLI never prints the id; see printOrderResult.
-payment_method_name_only() {
-  local content="$1"
-  printf '%s\n' "${content}" | grep -qE '^[[:space:]]+paymentMethodId:[[:space:]]*$' && return 0
-  printf '%s\n' "${content}" | grep -qE '^[[:space:]]+PaymentMethodId[[:space:]]+\*string[[:space:]]+`json:"paymentMethodId(,omitempty)?"`[[:space:]]*$' && return 0
-  return 1
-}
-
 for p in "${PATTERNS[@]}"; do
   hits="$(scan "${p}")"
-  if [[ "${p}" == '[Pp]aymentMethod|payment_method' ]]; then
-    kept=""
-    while IFS= read -r hit || [[ -n "${hit}" ]]; do
-      [[ -z "${hit}" ]] && continue
-      # scan prefixes "path:line:"; the rest is the source line.
-      content="${hit#*:}"
-      content="${content#*:}"
-      if payment_method_name_only "${content}"; then
-        continue
-      fi
-      kept+="${hit}"$'\n'
-    done <<<"${hits}"
-    hits="${kept}"
-  fi
   if [[ -n "${hits}" ]]; then
     fail "pattern ${p} found in ${GEN_DIR}:"
     head -20 <<<"${hits}" >&2

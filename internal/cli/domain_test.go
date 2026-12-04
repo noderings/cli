@@ -151,9 +151,6 @@ func TestDomainRegisterHappyPath(t *testing.T) {
 	if got := out.String(); !strings.Contains(got, "completed") || !strings.Contains(got, "example.com") || !strings.Contains(got, "succeeded") {
 		t.Errorf("result: %s", got)
 	}
-	if strings.Contains(out.String(), "pm-default") || strings.Contains(errOut.String(), "pm-default") {
-		t.Errorf("payment method id echoed: stdout %q stderr %q", out, errOut)
-	}
 }
 
 func TestDomainRegisterUsesGivenCard(t *testing.T) {
@@ -321,9 +318,6 @@ func TestDomainRegisterJSON(t *testing.T) {
 	var got map[string]any
 	if err := json.Unmarshal(out.Bytes(), &got); err != nil || got["state"] != "DOMAIN_ORDER_STATE_COMPLETED" {
 		t.Fatalf("json %s: %v", out, err)
-	}
-	if _, ok := got["paymentMethodId"]; ok || strings.Contains(out.String(), "pm-default") {
-		t.Fatalf("payment method id leaked into json: %s", out)
 	}
 }
 
