@@ -16,6 +16,19 @@ curl -fsSL https://raw.githubusercontent.com/noderings/cli/main/scripts/install.
 nr version
 ```
 
+Or use a package manager:
+
+```bash
+# Homebrew (macOS and Linux)
+brew install noderings/tap/nr
+```
+
+```powershell
+# Scoop (Windows)
+scoop bucket add noderings https://github.com/noderings/scoop-bucket
+scoop install noderings/nr
+```
+
 The script installs the latest linux or macOS release (`amd64` or `arm64`) into `/usr/local/bin`. To install somewhere else:
 
 ```bash
