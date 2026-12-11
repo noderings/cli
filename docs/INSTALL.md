@@ -26,6 +26,25 @@ sudo install -m 0755 nr /usr/local/bin/nr
 nr version
 ```
 
+## Homebrew (macOS and Linux)
+
+```bash
+brew install noderings/tap/nr
+nr version
+```
+
+The formula lives in [noderings/homebrew-tap](https://github.com/noderings/homebrew-tap) and installs the release binary for your platform.
+
+## Scoop (Windows)
+
+```powershell
+scoop bucket add noderings https://github.com/noderings/scoop-bucket
+scoop install noderings/nr
+nr version
+```
+
+The manifest lives in [noderings/scoop-bucket](https://github.com/noderings/scoop-bucket) and checks the release's SHA-256.
+
 ## From source
 
 Requires Go matching [`go.mod`](../go.mod).
