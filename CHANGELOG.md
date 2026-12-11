@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.22] - 2026-12-11
+
+### Added
+
+- Releases now include a Windows arm64 archive (`nr_<version>_windows_arm64.zip`) next to the Windows amd64 one.
+
 ## [1.0.21] - 2026-11-29
 
 ### Added
